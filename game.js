@@ -1013,6 +1013,30 @@ window.addEventListener("error", function(ev) {
     });
   }
 
+  var btnCopyAdminDeck = document.getElementById("admin-copy-admin-deck");
+  if (btnCopyAdminDeck) {
+    btnCopyAdminDeck.addEventListener("click", function() {
+      window.__adminPanelUnlocked = true;
+      if (!userData.collection) userData.collection = {};
+      var adminDeckIds = RENTAL_DECKS.rental_admin.ids.slice();
+      adminDeckIds.forEach(function(cid) {
+        userData.collection[cid] = Math.max(userData.collection[cid] || 0, 3);
+      });
+      if (!Array.isArray(userData.decks) || userData.decks.length === 0) {
+        userData.decks = createDefaultDecks(adminDeckIds);
+      } else {
+        userData.decks[currentDeckSlot] = {
+          name: "🔰 ADMIN運営最強デッキ",
+          ids: adminDeckIds
+        };
+      }
+      editingDeckCards = adminDeckIds.slice();
+      saveUserData();
+      if (typeof populateBattleDeckSelect === "function") populateBattleDeckSelect();
+      setAdminStatus("🔰 全40枚ADMINカード構成の運営最強デッキをマイデッキ枠にセット＆全14種を付与しました！");
+    });
+  }
+
   _on("admin-clear-col", "click", function() {
     userData.collection = {};
     userData.decks = createDefaultDecks([]);
@@ -2012,6 +2036,34 @@ window.addEventListener("error", function(ev) {
       this.tone(1318.5, "square", 0.22, 0.24, 0.18);
       if (isGod) this.tone(1760, "triangle", 0.5, 0.26, 0.28);
     },
+    gaisenBlackout: function() {
+      // 重低音プチュン無音化音
+      this.noise(0.18, 0.35, 0, 420);
+      this.tone(95, "sawtooth", 0.32, 0.28, 0, 32);
+    },
+    gaisenStopReel: function(stepIndex) {
+      // 左(G)・中(O)・右(D)停止時の重厚神殿ベル＆雷鳴
+      var freqs = [523.25, 659.25, 783.99];
+      var f = freqs[stepIndex] || 783.99;
+      this.noise(0.14, 0.28, 0, 1800);
+      this.tone(110, "sawtooth", 0.22, 0.25, 0, 55);
+      this.tone(f, "triangle", 0.38, 0.28, 0.02);
+      this.tone(f * 2, "sine", 0.42, 0.2, 0.04);
+    },
+    gaisenGodDescend: function() {
+      // 凱旋GOD降臨 パイプオルガン＆聖歌ファンファーレ
+      this.noise(0.55, 0.4, 0, 2400);
+      var notes = [
+        [261.63, 0.00, 0.35], [329.63, 0.00, 0.35], [392.00, 0.00, 0.35],
+        [523.25, 0.28, 0.32], [659.25, 0.52, 0.32], [783.99, 0.76, 0.45],
+        [1046.50, 1.05, 1.15], [1318.51, 1.05, 1.15], [1567.98, 1.05, 1.15]
+      ];
+      var selfSfx = this;
+      notes.forEach(function(n) {
+        selfSfx.tone(n[0], "sawtooth", n[2], 0.16, n[1]);
+        selfSfx.tone(n[0], "triangle", n[2], 0.22, n[1]);
+      });
+    },
         cardFlip: function(rarity) {
       if (rarity === "GOD") {
         this.noise(0.25, 0.25, 0, 2600);
@@ -2249,7 +2301,8 @@ window.addEventListener("error", function(ev) {
   function pickCutinType(rarity) {
     var r = Math.random() * 100;
     if (rarity === "GOD") {
-      if (r < 18) return "bsod";
+      if (r < 35) return "gaisen";
+      if (r < 48) return "bsod";
       if (r < 34) return "jikai";
       if (r < 48) return "notif";
       if (r < 60) return "nurupo";
@@ -2277,7 +2330,7 @@ window.addEventListener("error", function(ev) {
     var overlay = document.getElementById("pachinko-overlay");
     var scenes = [
       "scene-pachinko", "scene-crash", "scene-slot", "scene-trend", "scene-bigbang", "scene-blackout",
-      "scene-bsod", "scene-notif", "scene-jikai", "scene-nurupo"
+      "scene-bsod", "scene-notif", "scene-jikai", "scene-nurupo", "scene-gaisen"
     ];
     scenes.forEach(function(id) {
       var el = document.getElementById(id);
@@ -2288,6 +2341,96 @@ window.addEventListener("error", function(ev) {
 
     var isGod = (rarity === "GOD");
     var type = forceType || pickCutinType(rarity);
+
+    if (type === "gaisen") {
+      // 11. 🏛️ 凱旋GODフリーズ演出（ブラックアウト → 左・中・右押下 → G・O・D降臨 → 巨大GODロゴ）
+      var scGaisen = document.getElementById("scene-gaisen");
+      var gPrompt = document.getElementById("gaisen-prompt-text");
+      var gSubPrompt = document.getElementById("gaisen-sub-hint");
+      var gCharG = document.getElementById("gaisen-char-g");
+      var gCharO = document.getElementById("gaisen-char-o");
+      var gCharD = document.getElementById("gaisen-char-d");
+      var gTemple = document.getElementById("gaisen-temple-finale");
+      var gLogo = document.getElementById("gaisen-final-logo");
+
+      scGaisen.className = "effect-scene gaisen-bg active";
+      gPrompt.innerText = "";
+      gSubPrompt.innerText = "……ブラックアウト。";
+      gCharG.classList.remove("shown");
+      gCharO.classList.remove("shown");
+      gCharD.classList.remove("shown");
+      gTemple.classList.remove("shown");
+      if (gLogo) gLogo.innerText = isGod ? "GOD" : "GOD!?";
+
+      PackSFX.gaisenBlackout();
+
+      var gaisenStep = 0;
+      var gaisenFinished = false;
+      var autoTimers = [];
+
+      function clearGaisenTimers() {
+        autoTimers.forEach(function(t) { clearTimeout(t); });
+        autoTimers = [];
+      }
+
+      function advanceGaisenStep() {
+        if (gaisenFinished) return;
+        if (gaisenStep === 0) {
+          gaisenStep = 1;
+          PackSFX.gaisenStopReel(0);
+          gCharG.classList.add("shown");
+          gPrompt.innerText = "中を押してください";
+          gSubPrompt.innerText = "【第1停止：G 降臨！】タップまたは自動で次へ";
+          autoTimers.push(setTimeout(advanceGaisenStep, 750));
+        } else if (gaisenStep === 1) {
+          gaisenStep = 2;
+          PackSFX.gaisenStopReel(1);
+          gCharO.classList.add("shown");
+          gPrompt.innerText = "右を押してください";
+          gSubPrompt.innerText = "【第2停止：O 降臨！】タップまたは自動で次へ";
+          autoTimers.push(setTimeout(advanceGaisenStep, 750));
+        } else if (gaisenStep === 2) {
+          gaisenStep = 3;
+          PackSFX.gaisenStopReel(2);
+          gCharD.classList.add("shown");
+          gPrompt.innerText = "";
+          gSubPrompt.innerText = "【第3停止：G・O・D 揃い！！】";
+          autoTimers.push(setTimeout(advanceGaisenStep, 550));
+        } else if (gaisenStep === 3) {
+          gaisenStep = 4;
+          gaisenFinished = true;
+          clearGaisenTimers();
+          scGaisen.onclick = null;
+          PackSFX.gaisenGodDescend();
+          overlay.classList.add("quake-anim");
+          gTemple.classList.add("shown");
+
+          autoTimers.push(setTimeout(function() {
+            overlay.classList.remove("quake-anim");
+            overlay.style.display = "none";
+            overlay.style.pointerEvents = "none";
+            if (typeof onComplete === "function") onComplete();
+          }, 2350));
+        }
+      }
+
+      scGaisen.onclick = function() {
+        if (gaisenStep >= 0 && gaisenStep <= 2) {
+          clearGaisenTimers();
+          advanceGaisenStep();
+        }
+      };
+
+      // 0.85秒の完全暗転後に「左を押してください」出現 → 以降テンポよく進行（手動タップも可）
+      autoTimers.push(setTimeout(function() {
+        if (gaisenFinished) return;
+        gPrompt.innerText = "左を押してください";
+        gSubPrompt.innerText = "画面タップで停止！（自動進行中）";
+        autoTimers.push(setTimeout(advanceGaisenStep, 800));
+      }, 850));
+
+      return;
+    }
 
     if (type === "bsod") {
       // 7. 💻 ブルースクリーン（BSoD）→ 強制再起動演出
@@ -2905,6 +3048,16 @@ window.addEventListener("error", function(ev) {
     cleanupDeadMemes: function() { return cleanupDeadMemes(); }
   };
 
+  function isAdminDeckUnlocked() {
+    if (window.__adminPanelUnlocked) return true;
+    if (userData && Array.isArray(userData.unlockedTitles) && userData.unlockedTitles.indexOf("admin") !== -1) return true;
+    if (userData && userData.collection) {
+      var hasAdminCard = ALL_CARDS.some(function(c) { return c.isAdminOnly && (userData.collection[c.id] || 0) > 0; });
+      if (hasAdminCard) return true;
+    }
+    return false;
+  }
+
   function populateBattleDeckSelect() {
     var selectEl = document.getElementById("battle-deck-select");
     var prevVal = selectEl.value;
@@ -2918,10 +3071,13 @@ window.addEventListener("error", function(ev) {
       selectEl.appendChild(opt);
     });
 
+    var allowAdminDeck = isAdminDeckUnlocked();
     Object.keys(RENTAL_DECKS).forEach(function(key) {
+      var rd = RENTAL_DECKS[key];
+      if (rd.isAdminSecret && !allowAdminDeck) return;
       var opt = document.createElement("option");
       opt.value = key;
-      opt.innerText = RENTAL_DECKS[key].label;
+      opt.innerText = rd.label;
       selectEl.appendChild(opt);
     });
 
@@ -4554,7 +4710,19 @@ window.addEventListener("error", function(ev) {
       if (!trap) continue;
       var fired = false;
 
-      if (eventType === "direct_attack" && trap.id === "trap_block_report") {
+      if (eventType === "summon" && trap.id === "admin_firewall_trap" && payload && payload.card) {
+        fired = true;
+        var fIdx = actor.field.indexOf(payload.card);
+        if (fIdx !== -1) actor.field.splice(fIdx, 1);
+        drawCard(defenderSide); drawCard(defenderSide);
+        log("🧱 【ADMIN伏せ発動】運営鉄壁ファイアウォール！「" + payload.card.name + "」を即消滅＆2枚ドロー！");
+      } else if (eventType === "direct_attack" && trap.id === "admin_counter_ban_trap") {
+        fired = true;
+        cancelled = true;
+        actor.field = [];
+        actor.hp -= 10;
+        log("🚨 【ADMIN伏せ発動】不正アクセス即遮断！直接攻撃無効化＋相手盤面全消滅＋相手本体に10ダメージ！");
+      } else if (eventType === "direct_attack" && trap.id === "trap_block_report") {
         fired = true;
         cancelled = true;
         if (payload && payload.attacker) {
@@ -4685,7 +4853,12 @@ window.addEventListener("error", function(ev) {
         self.giga -= card.cost; self.hand.splice(handIndex, 1);
         self.usedSpellThisTurn = true;
         if (isPlayerAction) addMissionStat("spells", 1);
-        actionLog = "📈 " + self.name + "がトレンド「" + card.name + "」を発生させた！";
+        if (card.id === "admin_maintenance_trend") {
+          opp.field = [];
+          actionLog = "🚧 " + self.name + "が【ADMINトレンド】緊急メンテナンス突入！相手盤面を強制全消滅！";
+        } else {
+          actionLog = "📈 " + self.name + "がトレンド「" + card.name + "」を発生させた！";
+        }
         applyTrendCard(state.activeSide, card);
       } else if (card.type === "trap") {
         if (!Array.isArray(self.traps)) self.traps = [];
@@ -4910,6 +5083,11 @@ window.addEventListener("error", function(ev) {
     if (p.maxGiga > gigaCap) p.maxGiga = gigaCap;
     p.giga = p.maxGiga;
     drawCard(who);
+    if (state.activeTrend && state.activeTrend.id === "admin_maintenance_trend") {
+      p.maxGiga = 10; p.giga = 10;
+      drawCard(who); drawCard(who); drawCard(who);
+      log("🚧 【ADMINトレンド：緊急メンテナンス】ギガ10＆3枚ドロー！");
+    }
     if (state.activeTrend && (state.activeTrend.id === "trend_algo_bug" || state.activeTrend.id === "trend_deepfake_chaos")) {
       drawCard(who);
       log("📱 【トレンド効果】追加で1枚ドロー！");

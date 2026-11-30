@@ -325,6 +325,18 @@ window.CardEffects = {
     } else if (card.id === "n_lootbox") {
       ctx.drawCard(who);
       ctx.log("🧰 光る宝箱（中身はゴミ）！1枚ドロー！");
+    } else if (card.id === "admin_root_sentinel") {
+      self.field.forEach(function(m) { m.shield = true; m.atk += 20; });
+      ctx.log("🛡️ 【ADMIN降臨】ルート権限ガーディアン！味方全体に無敵バリア＆攻撃力+20！");
+    } else if (card.id === "admin_sysop_dragon") {
+      opp.hp -= 10;
+      self.field.forEach(function(m) { m.atk += 30; });
+      ctx.drawCard(who); ctx.drawCard(who);
+      ctx.log("🐉 【ADMIN降臨】システムオペレーター竜！相手本体10ダメ＆味方全体ATK+30＆2枚ドロー！");
+    } else if (card.id === "admin_god_bot") {
+      opp.hand = [];
+      ctx.drawCard(who); ctx.drawCard(who);
+      ctx.log("🤖 【ADMIN降臨】巡回監視AIモデレーター零号機！相手手札全消滅＆2枚ドロー！");
     } else if (card.id === "admin_god_dev") {
       card.shield = true;
       var stolenNames = [];
@@ -1044,6 +1056,37 @@ window.CardEffects = {
       self.maxGiga = 10;
       self.giga = 10;
       ctx.log("🔨 【ADMIN権限発動】BANハンマー！相手場全消滅＆相手手札2枚破壊＆メンタル全回復＆ギガMAX！");
+    } else if (card.id === "admin_one_shot_kill") {
+      opp.hp -= 20;
+      ctx.drawCard(who);
+      ctx.log("⚡ 【ADMIN権限発動】強制勝利コマンド（/win）！相手メンタルに20ダメージ＆1枚ドロー！");
+    } else if (card.id === "admin_rollback") {
+      opp.hand = [];
+      opp.traps = [];
+      self.hp = 20;
+      ctx.log("⏪ 【ADMIN権限発動】サーバーロールバック！相手手札＆伏せ構文全消滅＆メンタル全回復！");
+    } else if (card.id === "admin_infinite_giga") {
+      self.maxGiga = 10;
+      self.giga = 10;
+      ctx.drawCard(who); ctx.drawCard(who); ctx.drawCard(who); ctx.drawCard(who);
+      ctx.log("♾️ 【ADMIN権限発動】無制限サーバー帯域！ギガ10＆山札から4枚ドロー！");
+    } else if (card.id === "admin_patch_buff") {
+      self.field.forEach(function(m) {
+        m.atk = Math.max(m.atk * 2, m.atk + 30);
+        m.hp = Math.max(m.hp * 2, m.hp + 30);
+        m.shield = true;
+      });
+      ctx.log("📈 【ADMIN権限発動】緊急上方修正パッチ！味方全体のATK・HP倍増＆無敵バリア付与！");
+    } else if (card.id === "admin_account_seize") {
+      var seized = [];
+      while (opp.field.length > 0 && self.field.length < 3) {
+        var mTake = opp.field.shift();
+        mTake.canAttack = true;
+        self.field.push(mTake);
+        seized.push(mTake.name);
+      }
+      opp.field = [];
+      ctx.log("🔑 【ADMIN権限発動】アカウント権限奪取！相手ミームを奪取（" + (seized.join("・") || "全消滅") + "）！");
     } else if (card.id === "admin_debug_mode") {
       ctx.drawCard(who); ctx.drawCard(who); ctx.drawCard(who);
       self.hand.forEach(function(h) { h.cost = 0; });

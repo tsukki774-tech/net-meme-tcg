@@ -5,6 +5,17 @@ const ALL_CARDS = [
   { id: "admin_ban_hammer", pack: 0, isAdminOnly: true, name: "【ADMIN】開発者の特権（BANハンマー）", type: "spell", era: "運営", rarity: "ADMIN", cost: 0, icon: "🔨", desc: "【管理者専用】相手場のミームを無敵バリアごと全消滅＆相手手札2枚破壊＆自分メンタル全回復・ギガ最大！" },
   { id: "admin_god_dev", pack: 0, isAdminOnly: true, name: "【ADMIN】作者の気まぐれ（仕様変更）", type: "meme", era: "運営", rarity: "ADMIN", cost: 1, atk: 99, hp: 99, freshness: 99, icon: "👑", desc: "【管理者専用】召喚時：相手の場のミームを全て奪い取り、自身に無敵バリア（🛡️）を付与して降臨！" },
   { id: "admin_debug_mode", pack: 0, isAdminOnly: true, name: "【ADMIN】デバッグモード起動", type: "spell", era: "運営", rarity: "ADMIN", cost: 0, icon: "💻", desc: "【管理者専用】山札から3枚ドローし、このターン中自分の手札すべてのコストを0にする！" },
+  { id: "admin_one_shot_kill", pack: 0, isAdminOnly: true, name: "【ADMIN】強制勝利コマンド（/win）", type: "spell", era: "運営", rarity: "ADMIN", cost: 0, icon: "⚡", desc: "【管理者専用】相手のメンタルに20ダメージを与え、1枚ドローする！" },
+  { id: "admin_rollback", pack: 0, isAdminOnly: true, name: "【ADMIN】サーバーロールバック（巻き戻し）", type: "spell", era: "運営", rarity: "ADMIN", cost: 0, icon: "⏪", desc: "【管理者専用】相手の手札と伏せ構文を全て消滅させ、自分のメンタルを20に完全回復！" },
+  { id: "admin_infinite_giga", pack: 0, isAdminOnly: true, name: "【ADMIN】無制限サーバー帯域（∞ギガ）", type: "spell", era: "運営", rarity: "ADMIN", cost: 0, icon: "♾️", desc: "【管理者専用】自分の最大ギガを10・現在ギガを10にし、山札から4枚ドローする！" },
+  { id: "admin_root_sentinel", pack: 0, isAdminOnly: true, name: "【ADMIN】ルート権限ガーディアン", type: "meme", era: "運営", rarity: "ADMIN", cost: 0, atk: 50, hp: 50, freshness: 99, icon: "🛡️", desc: "【管理者専用】コスト0・ATK50/HP50！召喚時：味方全体に無敵バリア＆攻撃力+20！" },
+  { id: "admin_firewall_trap", pack: 0, isAdminOnly: true, name: "【ADMIN】運営鉄壁ファイアウォール", type: "trap", era: "運営", rarity: "ADMIN", cost: 0, icon: "🧱", desc: "【管理者専用・伏せ】相手がミームを召喚した時に自動発動！そのミームを消滅させ自分は2枚ドロー！" },
+  { id: "admin_counter_ban_trap", pack: 0, isAdminOnly: true, name: "【ADMIN】不正アクセス即遮断（IP永久凍結）", type: "trap", era: "運営", rarity: "ADMIN", cost: 0, icon: "🚨", desc: "【管理者専用・伏せ】相手が直接攻撃してきた時に自動発動！攻撃無効化＋相手盤面全消滅＋相手本体に10ダメージ！" },
+  { id: "admin_sysop_dragon", pack: 0, isAdminOnly: true, name: "【ADMIN】システムオペレーター竜", type: "meme", era: "運営", rarity: "ADMIN", cost: 0, atk: 77, hp: 77, freshness: 99, icon: "🐉", desc: "【管理者専用】召喚時：相手本体に10ダメージ＆味方全体の攻撃力+30＆2枚ドロー！" },
+  { id: "admin_patch_buff", pack: 0, isAdminOnly: true, name: "【ADMIN】緊急上方修正パッチ（数値10倍）", type: "spell", era: "運営", rarity: "ADMIN", cost: 0, icon: "📈", desc: "【管理者専用】味方全体の攻撃力とHPを2倍（最低+30）にし、無敵バリアを付与！" },
+  { id: "admin_account_seize", pack: 0, isAdminOnly: true, name: "【ADMIN】アカウント権限奪取（乗っ取り）", type: "spell", era: "運営", rarity: "ADMIN", cost: 0, icon: "🔑", desc: "【管理者専用】相手の場のミームを全て自分の場へ奪い取り、即攻撃可能にする！" },
+  { id: "admin_maintenance_trend", pack: 0, isAdminOnly: true, name: "【ADMIN】緊急メンテナンス突入", type: "trend", era: "運営", rarity: "ADMIN", cost: 0, icon: "🚧", desc: "【管理者専用・トレンド】発動時：相手盤面を全消滅！場にある間、毎ターン開始時に自分のギガ10＆3枚ドロー！" },
+  { id: "admin_god_bot", pack: 0, isAdminOnly: true, name: "【ADMIN】巡回監視AIモデレーター零号機", type: "meme", era: "運営", rarity: "ADMIN", cost: 0, atk: 30, hp: 30, freshness: 99, icon: "🤖", desc: "【管理者専用】コスト0！召喚時：相手の手札を全て消滅させ、山札から2枚ドロー！" },
 
   // ================= ショップ限定・伝説のカード（pack: 0 / 100万BP専売・パック排出なし） =================
   { id: "god_genesis_meme", pack: 0, isShopLegend: true, shopPrice: 1000000, name: "【伝説】インターネットの創世神（アダム＆イヴ・オブ・ミーム）", type: "meme", era: "創世神", rarity: "GOD", cost: 8, atk: 10, hp: 10, freshness: 7, icon: "👑", desc: "【100万BP伝説神】無敵バリア貫通！召喚時：味方全体の攻撃力+5・HP+5＆無敵バリア付与＋山札から3枚ドロー＋相手場のミームを全て消滅＆相手本体に5ダメージ！" },
@@ -371,6 +382,26 @@ const RENTAL_DECKS = {
       "trend_ai_art_war","trend_gpu_shortage","trap_captcha_robot","trap_prompt_injection","trap_copyright_ai",
       "sr_hallucination","sr_spam_bot_factory","sr_ai_voice_cover","sr_blockchain_nft",
       "ur_deepfake_master","ur_god_prompt","god_singularity"
+    ]
+  },
+  rental_admin: {
+    label: "🔰 【ADMIN】全カード運営専用デバッグデッキ（40枚）",
+    isAdminSecret: true,
+    ids: [
+      "admin_ban_hammer","admin_ban_hammer","admin_ban_hammer",
+      "admin_god_dev","admin_god_dev","admin_god_dev",
+      "admin_debug_mode","admin_debug_mode","admin_debug_mode",
+      "admin_one_shot_kill","admin_one_shot_kill","admin_one_shot_kill",
+      "admin_rollback","admin_rollback","admin_rollback",
+      "admin_infinite_giga","admin_infinite_giga","admin_infinite_giga",
+      "admin_root_sentinel","admin_root_sentinel","admin_root_sentinel",
+      "admin_sysop_dragon","admin_sysop_dragon","admin_sysop_dragon",
+      "admin_patch_buff","admin_patch_buff","admin_patch_buff",
+      "admin_account_seize","admin_account_seize","admin_account_seize",
+      "admin_god_bot","admin_god_bot","admin_god_bot",
+      "admin_firewall_trap","admin_firewall_trap","admin_firewall_trap",
+      "admin_counter_ban_trap","admin_counter_ban_trap",
+      "admin_maintenance_trend","admin_maintenance_trend"
     ]
   }
 };
@@ -859,14 +890,24 @@ const FUSION_RECIPES = [
   }
 ];
 
-const APP_VERSION = "v3.2";
+const APP_VERSION = "v3.5";
 
 const UPDATE_LOGS = [
   {
-    version: "v3.2",
+    version: "v3.3",
     date: "最新アップデート",
-    title: "👑 BPショップに『100万BP限定・伝説のカード』実装！",
+    title: "🔰 シークレット『Adminデッキ（運営権限デバッグデッキ）』＆管理パネルワンタップ編成実装！",
     isLatest: true,
+    items: [
+      { tag: "Admin機能", color: "#00ff88", text: "管理者専用カード全3種＋伝説GOD＋各弾GODを詰め込んだシークレットレンタルデッキ『🔰 【ADMIN】運営権限デバッグデッキ（40枚）』を追加！管理パネル解放・ADMIN称号・管理者カード所持時にデッキ選択欄へ出現します。" },
+      { tag: "管理パネル", color: "#38bdf8", text: "管理パネルに『🔰 運営最強デッキをマイデッキに即セット』ボタンを追加しました。" }
+    ]
+  },
+  {
+    version: "v3.2",
+    date: "過去アップデート",
+    title: "👑 BPショップに『100万BP限定・伝説のカード』実装！",
+    isLatest: false,
     items: [
       { tag: "ショップ限定", color: "#ffd32a", text: "バズポイントショップに新タブ『👑 伝説のカード』を追加！1,000,000 BPで購入できる究極のGODカード『【伝説】インターネットの創世神（アダム＆イヴ・オブ・ミーム）』を実装しました（パック排出なし・最大3枚まで購入してデッキ編成可能）。" }
     ]
