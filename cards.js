@@ -890,24 +890,14 @@ const FUSION_RECIPES = [
   }
 ];
 
-const APP_VERSION = "v3.5";
+const APP_VERSION = "v3.6";
 
 const UPDATE_LOGS = [
   {
-    version: "v3.3",
-    date: "最新アップデート",
-    title: "🔰 シークレット『Adminデッキ（運営権限デバッグデッキ）』＆管理パネルワンタップ編成実装！",
-    isLatest: true,
-    items: [
-      { tag: "Admin機能", color: "#00ff88", text: "管理者専用カード全3種＋伝説GOD＋各弾GODを詰め込んだシークレットレンタルデッキ『🔰 【ADMIN】運営権限デバッグデッキ（40枚）』を追加！管理パネル解放・ADMIN称号・管理者カード所持時にデッキ選択欄へ出現します。" },
-      { tag: "管理パネル", color: "#38bdf8", text: "管理パネルに『🔰 運営最強デッキをマイデッキに即セット』ボタンを追加しました。" }
-    ]
-  },
-  {
     version: "v3.2",
-    date: "過去アップデート",
+    date: "最新アップデート",
     title: "👑 BPショップに『100万BP限定・伝説のカード』実装！",
-    isLatest: false,
+    isLatest: true,
     items: [
       { tag: "ショップ限定", color: "#ffd32a", text: "バズポイントショップに新タブ『👑 伝説のカード』を追加！1,000,000 BPで購入できる究極のGODカード『【伝説】インターネットの創世神（アダム＆イヴ・オブ・ミーム）』を実装しました（パック排出なし・最大3枚まで購入してデッキ編成可能）。" }
     ]
