@@ -1098,10 +1098,11 @@ window.addEventListener("error", function(ev) {
   document.querySelectorAll(".admin-cutin-btn").forEach(function(btn) {
     btn.addEventListener("click", function() {
       var cutinType = btn.getAttribute("data-cutin");
-      var samplePool = ALL_CARDS.filter(function(c) { return c.rarity === adminPreviewRarity; });
+      var testRarity = (cutinType === "gaisen") ? "GOD" : adminPreviewRarity;
+      var samplePool = ALL_CARDS.filter(function(c) { return c.rarity === testRarity; });
       var sampleCard = samplePool.length > 0 ? samplePool[Math.floor(Math.random() * samplePool.length)] : ALL_CARDS[0];
       var _m_admin_modal = document.getElementById("admin-modal"); if(_m_admin_modal) { _m_admin_modal.style.display = "none"; _m_admin_modal.style.pointerEvents = "none"; }
-      triggerSpecialCutin(adminPreviewRarity, function() {
+      triggerSpecialCutin(testRarity, function() {
         var _m_admin_modal = document.getElementById("admin-modal"); if(_m_admin_modal) { _m_admin_modal.style.display = "flex"; _m_admin_modal.style.pointerEvents = "auto"; }
         setAdminStatus("演出「" + btn.innerText + "（" + adminPreviewRarity + "）」の再生が完了しました！");
       }, [sampleCard], cutinType);
@@ -2299,20 +2300,11 @@ window.addEventListener("error", function(ev) {
   // 激アツ演出ルーレット（全10パターン：既存6種 + BSoD再起動 / 通知万バズ / 次回予告 / ぬるぽ→ガッ！）
   // =========================================================================
   function pickCutinType(rarity) {
-    var r = Math.random() * 100;
     if (rarity === "GOD") {
-      if (r < 35) return "gaisen";
-      if (r < 48) return "bsod";
-      if (r < 34) return "jikai";
-      if (r < 48) return "notif";
-      if (r < 60) return "nurupo";
-      if (r < 74) return "bigbang";
-      if (r < 84) return "blackout";
-      if (r < 90) return "slot";
-      if (r < 94) return "crash";
-      if (r < 97) return "trend";
-      return "pachinko";
-    } else {
+      return "gaisen";
+    }
+    var r = Math.random() * 100;
+    if (false) {
       if (r < 15) return "bsod";
       if (r < 30) return "notif";
       if (r < 45) return "jikai";
@@ -2342,8 +2334,12 @@ window.addEventListener("error", function(ev) {
     var isGod = (rarity === "GOD");
     var type = forceType || pickCutinType(rarity);
 
+    if (type === "gaisen" && !isGod) {
+      type = "blackout";
+    }
+
     if (type === "gaisen") {
-      // 11. 🏛️ 凱旋GODフリーズ演出（ブラックアウト → 左・中・右押下 → G・O・D降臨 → 巨大GODロゴ）
+      // 11. 🏛️ 凱旋GODフリーズ演出（GODカード専用・完全手動押下式：左→中→右を押すまで進まない）
       var scGaisen = document.getElementById("scene-gaisen");
       var gPrompt = document.getElementById("gaisen-prompt-text");
       var gSubPrompt = document.getElementById("gaisen-sub-hint");
@@ -2360,18 +2356,13 @@ window.addEventListener("error", function(ev) {
       gCharO.classList.remove("shown");
       gCharD.classList.remove("shown");
       gTemple.classList.remove("shown");
-      if (gLogo) gLogo.innerText = isGod ? "GOD" : "GOD!?";
+      if (gLogo) gLogo.innerText = "GOD";
 
       PackSFX.gaisenBlackout();
 
-      var gaisenStep = 0;
+      // gaisenStep: -1 = 暗転直後待機, 0 = 左待ち, 1 = 中待ち, 2 = 右待ち, 3 = 揃い演出中, 4 = 完了
+      var gaisenStep = -1;
       var gaisenFinished = false;
-      var autoTimers = [];
-
-      function clearGaisenTimers() {
-        autoTimers.forEach(function(t) { clearTimeout(t); });
-        autoTimers = [];
-      }
 
       function advanceGaisenStep() {
         if (gaisenFinished) return;
@@ -2380,54 +2371,52 @@ window.addEventListener("error", function(ev) {
           PackSFX.gaisenStopReel(0);
           gCharG.classList.add("shown");
           gPrompt.innerText = "中を押してください";
-          gSubPrompt.innerText = "【第1停止：G 降臨！】タップまたは自動で次へ";
-          autoTimers.push(setTimeout(advanceGaisenStep, 750));
+          gSubPrompt.innerText = "【第1停止：G 降臨！】画面をタップして中を停止";
         } else if (gaisenStep === 1) {
           gaisenStep = 2;
           PackSFX.gaisenStopReel(1);
           gCharO.classList.add("shown");
           gPrompt.innerText = "右を押してください";
-          gSubPrompt.innerText = "【第2停止：O 降臨！】タップまたは自動で次へ";
-          autoTimers.push(setTimeout(advanceGaisenStep, 750));
+          gSubPrompt.innerText = "【第2停止：O 降臨！】画面をタップして右を停止";
         } else if (gaisenStep === 2) {
           gaisenStep = 3;
+          scGaisen.onclick = null;
           PackSFX.gaisenStopReel(2);
           gCharD.classList.add("shown");
           gPrompt.innerText = "";
           gSubPrompt.innerText = "【第3停止：G・O・D 揃い！！】";
-          autoTimers.push(setTimeout(advanceGaisenStep, 550));
-        } else if (gaisenStep === 3) {
-          gaisenStep = 4;
-          gaisenFinished = true;
-          clearGaisenTimers();
-          scGaisen.onclick = null;
-          PackSFX.gaisenGodDescend();
-          overlay.classList.add("quake-anim");
-          gTemple.classList.add("shown");
 
-          autoTimers.push(setTimeout(function() {
-            overlay.classList.remove("quake-anim");
-            overlay.style.display = "none";
-            overlay.style.pointerEvents = "none";
-            if (typeof onComplete === "function") onComplete();
-          }, 2350));
+          setTimeout(function() {
+            if (gaisenFinished) return;
+            gaisenStep = 4;
+            gaisenFinished = true;
+            PackSFX.gaisenGodDescend();
+            overlay.classList.add("quake-anim");
+            gTemple.classList.add("shown");
+
+            setTimeout(function() {
+              overlay.classList.remove("quake-anim");
+              overlay.style.display = "none";
+              overlay.style.pointerEvents = "none";
+              if (typeof onComplete === "function") onComplete();
+            }, 2350);
+          }, 550);
         }
       }
 
       scGaisen.onclick = function() {
         if (gaisenStep >= 0 && gaisenStep <= 2) {
-          clearGaisenTimers();
           advanceGaisenStep();
         }
       };
 
-      // 0.85秒の完全暗転後に「左を押してください」出現 → 以降テンポよく進行（手動タップも可）
-      autoTimers.push(setTimeout(function() {
+      // 0.85秒の完全ブラックアウト後に「左を押してください」を表示し、以降はユーザーが押すまで待機
+      setTimeout(function() {
         if (gaisenFinished) return;
+        gaisenStep = 0;
         gPrompt.innerText = "左を押してください";
-        gSubPrompt.innerText = "画面タップで停止！（自動進行中）";
-        autoTimers.push(setTimeout(advanceGaisenStep, 800));
-      }, 850));
+        gSubPrompt.innerText = "画面をタップして左を停止";
+      }, 850);
 
       return;
     }

@@ -890,7 +890,7 @@ const FUSION_RECIPES = [
   }
 ];
 
-const APP_VERSION = "v3.6";
+const APP_VERSION = "v3.7";
 
 const UPDATE_LOGS = [
   {
