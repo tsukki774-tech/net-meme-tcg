@@ -27,13 +27,19 @@ window.CardEffects = {
       "n_storage_full", "n_battery_1pct", "n_wifi_lost",
       "ur_deepfake_master", "sr_hallucination", "sr_algorithm_ban",
       "r_dolphin_assistant", "r_crypto_crash", "r_deep_learning_loop",
-      "n_captcha_traffic", "n_ai_hands_6fingers", "n_chatgpt_sorry", "n_token_limit"
+      "n_captcha_traffic", "n_ai_hands_6fingers", "n_chatgpt_sorry", "n_token_limit",
+      "ur_scp_173_statue", "ur_backrooms_noclip", "sr_kuchisake_onna", "sr_scp_096_shyguy",
+      "sr_amnesia_agent", "sr_kunekune", "r_red_room_popup", "r_cursed_doll",
+      "r_sleep_paralysis", "r_ufo_abduction", "n_two_am_knock", "n_red_mantle"
     ];
     if (oppAnyIds.indexOf(id) !== -1) {
       return [{ side: "opp", label: "効果を与える相手ミーム" }];
     }
 
     // 相手ミーム1体（条件付きメタ・コスト制限）
+    if (id === "sr_eight_feet_tall") {
+      return [{ side: "opp", filter: function(m) { return (m.cost || 0) <= 3; }, label: "連れ去るコスト3以下の相手ミーム" }];
+    }
     if (id === "meta_anime_critic") {
       return [{ side: "opp", filter: function(m) { return m.era === "アニメ"; }, label: "消滅させる相手の「アニメ」ミーム" }];
     }
@@ -88,7 +94,8 @@ window.CardEffects = {
       "sr_speedrun_chart", "r_hitbox_bug", "r_double_jump",
       "n_wooden_sword", "n_easter_egg", "n_respawn_point",
       "ur_stamina_stone", "r_oshi_kantotsu", "n_login_bonus",
-      "ur_god_prompt", "r_vrchat_mute", "r_lora_finetune", "n_gpu_fan_max", "n_prompt_typo"
+      "ur_god_prompt", "r_vrchat_mute", "r_lora_finetune", "n_gpu_fan_max", "n_prompt_typo",
+      "r_doppelganger", "n_mirror_444", "n_ghost_photo"
     ];
     if (selfAnyIds.indexOf(id) !== -1) {
       return [{ side: "self", label: "効果を与える味方ミーム" }];
@@ -553,6 +560,131 @@ window.CardEffects = {
       } else {
         ctx.log("🐵 高額NFTサル画像！無敵バリアを付与！");
       }
+    }
+    // ================= 第7弾：都市伝説・SCP・ネット怪談 召喚時効果 =================
+    else if (card.id === "god_redacted_entity") {
+      card.shield = true;
+      for (var dh = 0; dh < 2; dh++) {
+        if (opp.hand.length > 0) opp.hand.splice(Math.floor(Math.random() * opp.hand.length), 1);
+      }
+      var erasedNames = [];
+      for (var df = 0; df < 2; df++) {
+        if (opp.field.length > 0) {
+          var rIdx = Math.floor(Math.random() * opp.field.length);
+          erasedNames.push(opp.field[rIdx].name);
+          opp.field.splice(rIdx, 1);
+        }
+      }
+      ctx.log("👁️‍🗨️ 【GOD降臨】データ削除済み（[REDACTED]）！相手手札2枚＆盤面（" + (erasedNames.join("・") || "なし") + "）を次元消滅＆無敵バリア付与！");
+    } else if (card.id === "ur_scp_173_statue") {
+      card.shield = true;
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].canAttack = false;
+        opp.field[t0].frozenTurns = 1;
+        ctx.log("🗿 瞬き厳禁の彫刻！「" + opp.field[t0].name + "」を硬直（行動不能）させ自身に無敵バリア付与！");
+      } else {
+        ctx.log("🗿 瞬き厳禁の彫刻！自身に無敵バリアを付与！");
+      }
+    } else if (card.id === "ur_analog_horror_tape") {
+      var vanishedCount = 0;
+      for (var vi = opp.field.length - 1; vi >= 0; vi--) {
+        opp.field[vi].freshness -= 2;
+        if (opp.field[vi].freshness <= 0) {
+          opp.field.splice(vi, 1);
+          vanishedCount++;
+        }
+      }
+      if (vanishedCount > 0) opp.hp -= vanishedCount * 2;
+      ctx.log("📼 呪いのVHSテープ！相手全体の鮮度-2（" + vanishedCount + "体消滅＆相手本体に" + (vanishedCount * 2) + "ダメージ）！");
+    } else if (card.id === "sr_eight_feet_tall") {
+      self.hp = Math.min(20, self.hp + 2);
+      if (t0 !== -1 && opp.field[t0] && (opp.field[t0].cost || 0) <= 3) {
+        var takenName = opp.field[t0].name;
+        opp.field.splice(t0, 1);
+        ctx.log("👒 八尺様！「" + takenName + "」を異界へ連れ去り消滅させメンタル2回復！");
+      } else {
+        ctx.log("👒 八尺様！メンタルを2回復！");
+      }
+    } else if (card.id === "sr_kuchisake_onna") {
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].atk = Math.floor(opp.field[t0].atk / 2);
+        ctx.log("😷 口裂け女！「" + opp.field[t0].name + "」の攻撃力を半分にした！");
+      } else {
+        opp.hp -= 2;
+        ctx.log("😷 口裂け女！相手本体に2ダメージ！");
+      }
+    } else if (card.id === "sr_scp_096_shyguy") {
+      if (t0 !== -1 && opp.field[t0]) {
+        var target096 = opp.field[t0];
+        if (target096.shield) {
+          target096.shield = false;
+          ctx.log("😱 顔を見てはいけない男！「" + target096.name + "」の無敵バリアを破壊！");
+        } else {
+          target096.hp -= 3;
+          if (target096.hp <= 0) {
+            opp.field.splice(t0, 1);
+            card.atk += 2;
+            ctx.drawCard(who);
+            ctx.log("😱 顔を見てはいけない男！「" + target096.name + "」を撃破しATK+2＆1枚ドロー！");
+          } else {
+            ctx.log("😱 顔を見てはいけない男！「" + target096.name + "」に3ダメージ！");
+          }
+        }
+      }
+    } else if (card.id === "r_doppelganger") {
+      if (t0 !== -1 && self.field[t0] && self.field[t0] !== card) {
+        card.atk = self.field[t0].atk;
+        card.hp = self.field[t0].hp;
+        ctx.log("👥 ドッペルゲンガー！「" + self.field[t0].name + "」と同じATK" + card.atk + "/HP" + card.hp + "に擬態！");
+      } else {
+        ctx.log("👥 ドッペルゲンガーが闇の中から現れた！");
+      }
+    } else if (card.id === "r_jinmenken") {
+      ctx.drawCard(who);
+      ctx.log("🐕 高速道路の人面犬！1枚ドロー！");
+    } else if (card.id === "r_tinfoil_hat") {
+      card.shield = true;
+      if (Array.isArray(opp.traps) && opp.traps.length > 0) {
+        var remTrap = opp.traps.splice(Math.floor(Math.random() * opp.traps.length), 1)[0];
+        ctx.log("🛸 アルミホイル帽子の陰謀論者！無敵バリア付与＆相手の伏せ構文「" + remTrap.name + "」を暴いて破壊！");
+      } else {
+        ctx.log("🛸 アルミホイル帽子の陰謀論者！電波を遮断し無敵バリアを付与！");
+      }
+    } else if (card.id === "r_cursed_doll") {
+      self.hp = Math.min(20, self.hp + 1);
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].freshness--;
+        if (opp.field[t0].freshness <= 0) opp.field.splice(t0, 1);
+      }
+      ctx.log("🎎 髪が伸びる日本人形！相手ミームの鮮度-1＆メンタル1回復！");
+    } else if (card.id === "n_hanako_san") {
+      opp.hp -= 1;
+      ctx.log("🚪 トイレの花子さん！相手本体に1ダメージ！");
+    } else if (card.id === "n_shadow_person") {
+      self.hp = Math.min(20, self.hp + 2);
+      ctx.log("🖤 視界の端に映る黒い人影！メンタルを2回復！");
+    } else if (card.id === "n_static_tv") {
+      ctx.drawCard(who);
+      ctx.log("📺 砂嵐の深夜テレビ画面！1枚ドロー！");
+    } else if (card.id === "fused_keter_anomaly") {
+      card.canAttack = true;
+      card.shield = true;
+      opp.hp -= 2;
+      if (opp.field.length > 0) {
+        var kDel = opp.field.splice(Math.floor(Math.random() * opp.field.length), 1)[0];
+        ctx.log("☣️ 【合体降臨】Keterクラス複合収容違反！「" + kDel.name + "」を消滅＋相手本体2ダメ＋無敵バリア＆即攻撃！");
+      } else {
+        ctx.log("☣️ 【合体降臨】Keterクラス複合収容違反！相手本体2ダメ＋無敵バリア＆即攻撃！");
+      }
+    } else if (card.id === "fused_nightmare_queen") {
+      card.canAttack = true;
+      self.hp = Math.min(20, self.hp + 4);
+      for (var nq = opp.field.length - 1; nq >= 0; nq--) {
+        opp.field[nq].freshness--;
+        if (opp.field[nq].freshness <= 0) opp.field.splice(nq, 1);
+      }
+      ctx.drawCard(who);
+      ctx.log("👻 【合体降臨】令和の都市伝説・怪異の女王！相手全体鮮度-1＆メンタル4回復＆1枚ドロー＆即攻撃！");
     } else if (card.id === "r_vrchat_mute") {
       if (t0 !== -1 && self.field[t0]) {
         self.field[t0].shield = true;
@@ -1302,6 +1434,119 @@ window.CardEffects = {
       if (t0 !== -1 && self.field[t0]) {
         self.field[t0].hp += 3; self.field[t0].atk += 1;
         ctx.log("🎲 プロンプトの誤字で謎生物爆誕！「" + self.field[t0].name + "」のHP+3＆攻撃力+1！");
+      }
+    }
+    // ================= 第7弾：都市伝説・SCP・ネット怪談 スペル効果 =================
+    else if (card.id === "god_kisaragi_station") {
+      while (self.hand.length > 0) self.deck.push(self.hand.pop());
+      while (opp.hand.length > 0) opp.deck.push(opp.hand.pop());
+      self.deck.sort(function() { return Math.random() - 0.5; });
+      opp.deck.sort(function() { return Math.random() - 0.5; });
+      opp.field = [];
+      opp.hp -= 4;
+      ctx.drawCard(who); ctx.drawCard(who); ctx.drawCard(who);
+      ctx.log("🚉 【GOD構文】きさらぎ駅終着点！両者の手札を異界へ送り相手盤面全消滅＋相手本体4ダメ＋3枚ドロー！");
+    } else if (card.id === "ur_backrooms_noclip") {
+      if (t0 !== -1 && opp.field[t0]) {
+        var brName = opp.field[t0].name;
+        opp.field.splice(t0, 1);
+        ctx.log("🟨 裏部屋への壁抜け！「" + brName + "」をBackroomsへ追放消滅！");
+      }
+      var ulIdx = self.deck.findIndex(function(c) { return c.era === "都市伝説"; });
+      if (ulIdx !== -1) {
+        var ulCard = self.deck.splice(ulIdx, 1)[0];
+        self.hand.push(ulCard);
+        ctx.log("🟨 山札から都市伝説「" + ulCard.name + "」を手札に引きずり込んだ！");
+      } else {
+        ctx.drawCard(who);
+      }
+    } else if (card.id === "sr_amnesia_agent") {
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].shield = false;
+        opp.field[t0].atk = 2;
+        opp.field[t0].hp = 2;
+        ctx.log("🕶️ 財団の記憶処理エージェント！「" + opp.field[t0].name + "」の記憶とバフを消去しATK2/HP2に初期化！");
+      }
+      ctx.drawCard(who);
+    } else if (card.id === "sr_kunekune") {
+      if (opp.hand.length > 0) {
+        opp.hand.splice(Math.floor(Math.random() * opp.hand.length), 1);
+      }
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].atk = Math.max(0, opp.field[t0].atk - 2);
+        opp.field[t0].freshness--;
+        if (opp.field[t0].freshness <= 0) opp.field.splice(t0, 1);
+      }
+      ctx.log("〰️ 田んぼのくねくね！相手手札1枚破棄＆相手ミーム攻撃-2・鮮度-1！");
+    } else if (card.id === "r_kokkuri_san") {
+      self.hp -= 1;
+      ctx.drawCard(who); ctx.drawCard(who);
+      ctx.log("🪙 こっくりさん！代償にメンタル1ダメージを受け山札から2枚ドロー！");
+    } else if (card.id === "r_red_room_popup") {
+      if (t0 !== -1 && opp.field[t0]) {
+        if (opp.field[t0].shield) {
+          opp.field[t0].shield = false;
+          ctx.log("🟥 赤い部屋のポップアップ！「" + opp.field[t0].name + "」の無敵バリアを破壊！");
+        } else {
+          opp.field[t0].hp -= 3;
+          if (opp.field[t0].hp <= 0) opp.field.splice(t0, 1);
+          ctx.log("🟥 赤い部屋のポップアップ！相手ミームに3ダメージ！");
+        }
+      }
+      if (opp.hand.length >= 4) {
+        opp.hp -= 2;
+        ctx.log("🟥 手札4枚以上のため赤い部屋が閉じず相手本体にも2ダメージ！");
+      }
+    } else if (card.id === "r_404_ghost_page") {
+      self.giga = Math.min(self.maxGiga, self.giga + 1);
+      ctx.drawCard(who);
+      ctx.log("🕸️ 存在しないはずの404アーカイブ！ギガ+1＆1枚ドロー！");
+    } else if (card.id === "r_sleep_paralysis") {
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].canAttack = false;
+        opp.field[t0].frozenTurns = 1;
+        opp.field[t0].atk = Math.max(0, opp.field[t0].atk - 2);
+        ctx.log("👤 金縛りの黒い影！「" + opp.field[t0].name + "」を行動不能＆攻撃力-2！");
+      }
+    } else if (card.id === "r_ufo_abduction") {
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].hp = 1;
+      }
+      self.field.forEach(function(m) { if (m.era === "都市伝説") m.atk += 1; });
+      ctx.log("🛸 キャトルミューティレーション！相手ミームのHPを1にし、味方「都市伝説」全体の攻撃力+1！");
+    } else if (card.id === "n_two_am_knock") {
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].atk = Math.max(0, opp.field[t0].atk - 2);
+        opp.field[t0].freshness--;
+        if (opp.field[t0].freshness <= 0) opp.field.splice(t0, 1);
+        ctx.log("✊ 深夜のドアノック音！相手ミーム攻撃-2＆鮮度-1！");
+      }
+    } else if (card.id === "n_cursed_chain") {
+      opp.hp -= 2;
+      self.hp = Math.min(20, self.hp + 1);
+      ctx.log("📲 「この投稿を回さないと…」コピペ！相手本体に2ダメージ＆自分メンタル1回復！");
+    } else if (card.id === "n_mirror_444") {
+      if (t0 !== -1 && self.field[t0]) {
+        self.field[t0].atk += 2;
+        self.field[t0].freshness--;
+        if (self.field[t0].freshness <= 0) self.field.splice(t0, 1);
+        ctx.log("🪞 午前4時44分の合わせ鏡！味方ミームの攻撃+2＆鮮度-1！");
+      }
+    } else if (card.id === "n_red_mantle") {
+      if (t0 !== -1 && opp.field[t0]) {
+        if (opp.field[t0].shield) {
+          opp.field[t0].shield = false;
+        } else {
+          opp.field[t0].hp -= 2;
+          if (opp.field[t0].hp <= 0) opp.field.splice(t0, 1);
+        }
+        ctx.log("🧣 赤マント青マントの選択！相手ミームに2ダメージ！");
+      }
+    } else if (card.id === "n_ghost_photo") {
+      if (t0 !== -1 && self.field[t0]) {
+        self.field[t0].hp += 3;
+        self.field[t0].atk += 1;
+        ctx.log("📷 心霊写真の白い手！「" + self.field[t0].name + "」のHP+3＆攻撃力+1！");
       }
     }
 

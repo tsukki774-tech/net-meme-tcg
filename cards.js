@@ -341,7 +341,56 @@ const ALL_CARDS = [
   { id: "n_token_limit", pack: 6, name: "トークン上限到達（会話がリセット）", type: "spell", era: "AI・テック", rarity: "N", cost: 1, icon: "🧱", desc: "相手ミーム1体に2ダメージを与える。" },
   { id: "n_copy_bot_token", pack: 6, name: "自動生成コピーボット", type: "meme", era: "AI・テック", rarity: "N", cost: 0, atk: 1, hp: 1, freshness: 2, icon: "🤖", desc: "コスト0で展開できる軽量AIボット。" },
   { id: "n_gpu_fan_max", pack: 6, name: "冷却ファン全開（部屋がサウナ状態）", type: "spell", era: "AI・テック", rarity: "N", cost: 1, icon: "🌀", desc: "味方ミーム1体の攻撃力+2＆鮮度-1。" },
-  { id: "n_prompt_typo", pack: 6, name: "プロンプトの誤字で謎生物爆誕", type: "spell", era: "AI・テック", rarity: "N", cost: 1, icon: "🎲", desc: "味方ミーム1体のHP+3＆攻撃力+1。" }
+  { id: "n_prompt_typo", pack: 6, name: "プロンプトの誤字で謎生物爆誕", type: "spell", era: "AI・テック", rarity: "N", cost: 1, icon: "🎲", desc: "味方ミーム1体のHP+3＆攻撃力+1。" },
+
+  // ================= 第7弾：都市伝説・SCP・ネット怪談＆アナログホラー編（pack: 7 / 全34種） =================
+  // --- GOD (2種) ---
+  { id: "god_redacted_entity", pack: 7, name: "ネットの深淵・データ削除済み（[REDACTED]）", type: "meme", era: "都市伝説", rarity: "GOD", cost: 8, atk: 9, hp: 9, freshness: 5, icon: "👁️‍🗨️", desc: "【神降臨】召喚時：相手の手札2枚と場のミーム最大2体を次元消滅（破壊時効果無効）させ、自身に無敵バリア付与！" },
+  { id: "god_kisaragi_station", pack: 7, name: "きさらぎ駅終着点（異界行き最終電車）", type: "spell", era: "都市伝説", rarity: "GOD", cost: 6, icon: "🚉", desc: "【神構文】お互いの手札を全て山札に戻してシャッフルし、相手盤面を全消滅＋自分は3枚ドロー＋相手本体に4ダメージ！" },
+
+  // --- トレンドカード（3種） ---
+  { id: "trend_midnight_stream", pack: 7, name: "【トレンド】深夜2時の心霊生配信", type: "trend", era: "都市伝説", rarity: "SR", cost: 2, icon: "🕯️", desc: "【トレンド】場にある間、お互いのターン開始時に場のランダムなミーム1体の鮮度を-1し、自分の「都市伝説」ミームの攻撃力+2！" },
+  { id: "trend_liminal_space", pack: 7, name: "【トレンド】リミナルスペース（既視感の迷宮）", type: "trend", era: "都市伝説", rarity: "SR", cost: 2, icon: "🚪", desc: "【トレンド】場にある間、お互いのミームは召喚したターンに攻撃できず、毎ターン終了時に自分のメンタルを1回復！" },
+  { id: "trend_chain_mail", pack: 7, name: "【トレンド】不幸の手紙拡散チェーン", type: "trend", era: "都市伝説", rarity: "R", cost: 2, icon: "✉️", desc: "【トレンド】場にある間、お互いのターン開始時に手札が3枚以上あるプレイヤーはメンタルに1ダメージを受ける！" },
+
+  // --- 伏せ構文（3種） ---
+  { id: "trap_cursed_url", pack: 7, name: "【伏せ】見てはいけないURL（ブラクラ踏んだ）", type: "trap", era: "都市伝説", rarity: "UR", cost: 2, icon: "🔗", desc: "【伏せ構文】相手が構文（スペル）を発動した時に自動発動！その効果を無効化し、相手の手札を1枚ランダムに消滅させる！" },
+  { id: "trap_mary_phone", pack: 7, name: "【伏せ】メリーさんの電話（今あなたの後ろにいるの）", type: "trap", era: "都市伝説", rarity: "SR", cost: 2, icon: "📞", desc: "【伏せ構文】相手ミームが直接攻撃してきた時に自動発動！攻撃を無効化し、その攻撃ミームを消滅させ相手本体に2ダメージ！" },
+  { id: "trap_cognitohazard", pack: 7, name: "【伏せ】認識災害ミーム（記憶処理クラスA）", type: "trap", era: "都市伝説", rarity: "R", cost: 1, icon: "🌀", desc: "【伏せ構文】相手がミームを召喚した時に自動発動！そのミームの鮮度を1にし、攻撃力を-2する！" },
+
+  // --- UR (3種) ---
+  { id: "ur_scp_173_statue", pack: 7, name: "瞬き厳禁の彫刻（絶対に目を離すな）", type: "meme", era: "都市伝説", rarity: "UR", cost: 4, atk: 5, hp: 4, freshness: 4, icon: "🗿", desc: "召喚時：相手の場のミーム1体を行動不能（次ターン攻撃不可）にし、自身に無敵バリアを付与！" },
+  { id: "ur_backrooms_noclip", pack: 7, name: "裏部屋への壁抜け（Backrooms Level 0）", type: "spell", era: "都市伝説", rarity: "UR", cost: 3, icon: "🟨", desc: "相手ミーム1体を異次元へ追放消滅させ、自分の山札から「都市伝説」カードを1枚手札に加える！" },
+  { id: "ur_analog_horror_tape", pack: 7, name: "呪いのVHSテープ（視聴後7日で…）", type: "meme", era: "都市伝説", rarity: "UR", cost: 5, atk: 4, hp: 6, freshness: 5, icon: "📼", desc: "召喚時：相手場の全ミームの鮮度を-2し、鮮度0以下で消滅した数×2ダメージを相手本体に与える！" },
+
+  // --- SR (5種) ---
+  { id: "sr_eight_feet_tall", pack: 7, name: "八尺様（ぽぽぽ…の怪異）", type: "meme", era: "都市伝説", rarity: "SR", cost: 4, atk: 4, hp: 5, freshness: 4, icon: "👒", desc: "召喚時：コスト3以下の相手ミーム1体を連れ去り消滅させ、自分のメンタルを2回復する！" },
+  { id: "sr_kuchisake_onna", pack: 7, name: "口裂け女（ワタシ、キレイ？）", type: "meme", era: "都市伝説", rarity: "SR", cost: 3, atk: 4, hp: 3, freshness: 3, icon: "😷", desc: "召喚時：相手ミーム1体の攻撃力を半分にするか、相手本体に2ダメージを与える（相手場のミーム優先）！" },
+  { id: "sr_scp_096_shyguy", pack: 7, name: "顔を見てはいけない男（絶叫追跡者）", type: "meme", era: "都市伝説", rarity: "SR", cost: 4, atk: 6, hp: 3, freshness: 3, icon: "😱", desc: "召喚時：相手ミーム1体に3ダメージを与え、そのミームを倒したら自分の攻撃力+2＆1枚ドロー！" },
+  { id: "sr_amnesia_agent", pack: 7, name: "財団の記憶処理エージェント", type: "spell", era: "都市伝説", rarity: "SR", cost: 2, icon: "🕶️", desc: "相手ミーム1体のバフ・無敵バリアを全て消去して初期値（ATK2/HP2）に戻し、自分は1枚ドロー！" },
+  { id: "sr_kunekune", pack: 7, name: "田んぼのくねくね（正体を見たら狂気）", type: "spell", era: "都市伝説", rarity: "SR", cost: 2, icon: "〰️", desc: "相手の手札を1枚ランダムに破棄し、相手ミーム1体の攻撃力-2＆鮮度-1！" },
+
+  // --- R (9種) ---
+  { id: "r_kokkuri_san", pack: 7, name: "こっくりさん（10円玉が勝手に動く）", type: "spell", era: "都市伝説", rarity: "R", cost: 2, icon: "🪙", desc: "山札の上から2枚ドローし、自分のメンタルに1ダメージ受ける（禁断の予言）。" },
+  { id: "r_doppelganger", pack: 7, name: "ドッペルゲンガー（もう一人の自分）", type: "meme", era: "都市伝説", rarity: "R", cost: 3, atk: 2, hp: 3, freshness: 3, icon: "👥", desc: "召喚時：自分の場の他の味方ミーム1体と同じ攻撃力・HPに変化する！" },
+  { id: "r_red_room_popup", pack: 7, name: "赤い部屋のポップアップ（あなたは好きですか？）", type: "spell", era: "都市伝説", rarity: "R", cost: 2, icon: "🟥", desc: "相手ミーム1体に3ダメージを与え、相手の手札が4枚以上なら相手本体にも2ダメージ！" },
+  { id: "r_jinmenken", pack: 7, name: "高速道路の人面犬（ほっといてくれ）", type: "meme", era: "都市伝説", rarity: "R", cost: 2, atk: 3, hp: 2, freshness: 4, icon: "🐕", desc: "コスト2・攻撃力3の高速アタッカー。召喚時：山札から1枚ドローする。" },
+  { id: "r_tinfoil_hat", pack: 7, name: "アルミホイル帽子の陰謀論者", type: "meme", era: "都市伝説", rarity: "R", cost: 2, atk: 1, hp: 5, freshness: 4, icon: "🛸", desc: "召喚時：自身に無敵バリアを付与し、相手の伏せ構文を1枚ランダムに破壊する！" },
+  { id: "r_cursed_doll", pack: 7, name: "髪が伸びる日本人形（捨てても戻る）", type: "meme", era: "都市伝説", rarity: "R", cost: 2, atk: 2, hp: 3, freshness: 5, icon: "🎎", desc: "鮮度5の執念ユニット。召喚時：相手ミーム1体の鮮度を-1し自分のメンタル1回復。" },
+  { id: "r_404_ghost_page", pack: 7, name: "存在しないはずの404アーカイブ", type: "spell", era: "都市伝説", rarity: "R", cost: 1, icon: "🕸️", desc: "自分のギガを+1回復し、山札から1枚ドローする。" },
+  { id: "r_sleep_paralysis", pack: 7, name: "金縛りの黒い影（ベッドの足元）", type: "spell", era: "都市伝説", rarity: "R", cost: 2, icon: "👤", desc: "相手ミーム1体を行動不能にし、攻撃力を-2する！" },
+  { id: "r_ufo_abduction", pack: 7, name: "キャトルミューティレーション（UFO誘拐）", type: "spell", era: "都市伝説", rarity: "R", cost: 2, icon: "🛸", desc: "相手ミーム1体のHPを1にし、自分の「都市伝説」ミーム全体の攻撃力+1！" },
+
+  // --- N (9種) ---
+  { id: "n_hanako_san", pack: 7, name: "トイレの花子さん（3番目の個室）", type: "meme", era: "都市伝説", rarity: "N", cost: 1, atk: 2, hp: 2, freshness: 3, icon: "🚪", desc: "召喚時：相手本体に1ダメージを与える基本怪異ユニット。" },
+  { id: "n_teke_teke", pack: 7, name: "テケテケ（猛スピード追跡）", type: "meme", era: "都市伝説", rarity: "N", cost: 1, atk: 3, hp: 1, freshness: 2, icon: "💨", desc: "コスト1で攻撃力3の速攻怪談ミーム。" },
+  { id: "n_two_am_knock", pack: 7, name: "深夜のドアノック音（誰もいない）", type: "spell", era: "都市伝説", rarity: "N", cost: 1, icon: "✊", desc: "相手ミーム1体の攻撃力を-2し、鮮度を-1する。" },
+  { id: "n_cursed_chain", pack: 7, name: "「この投稿を回さないと…」コピペ", type: "spell", era: "都市伝説", rarity: "N", cost: 1, icon: "📲", desc: "相手本体に2ダメージを与え、自分のメンタル1回復。" },
+  { id: "n_mirror_444", pack: 7, name: "午前4時44分の合わせ鏡", type: "spell", era: "都市伝説", rarity: "N", cost: 1, icon: "🪞", desc: "味方ミーム1体の攻撃力+2＆鮮度-1。" },
+  { id: "n_shadow_person", pack: 7, name: "視界の端に映る黒い人影", type: "meme", era: "都市伝説", rarity: "N", cost: 1, atk: 1, hp: 3, freshness: 3, icon: "🖤", desc: "召喚時：自分のメンタルを2回復する。" },
+  { id: "n_static_tv", pack: 7, name: "砂嵐の深夜テレビ画面", type: "meme", era: "都市伝説", rarity: "N", cost: 2, atk: 2, hp: 3, freshness: 3, icon: "📺", desc: "召喚時：1枚ドローする安定の怪談ユニット。" },
+  { id: "n_red_mantle", pack: 7, name: "赤マント青マントの選択", type: "spell", era: "都市伝説", rarity: "N", cost: 1, icon: "🧣", desc: "相手ミーム1体に2ダメージを与える。" },
+  { id: "n_ghost_photo", pack: 7, name: "心霊写真の白い手（肩に誰かいる）", type: "spell", era: "都市伝説", rarity: "N", cost: 1, icon: "📷", desc: "味方ミーム1体のHP+3＆攻撃力+1。" }
 
 ];
 
@@ -382,6 +431,19 @@ const RENTAL_DECKS = {
       "trend_ai_art_war","trend_gpu_shortage","trap_captcha_robot","trap_prompt_injection","trap_copyright_ai",
       "sr_hallucination","sr_spam_bot_factory","sr_ai_voice_cover","sr_blockchain_nft",
       "ur_deepfake_master","ur_god_prompt","god_singularity"
+    ]
+  },
+  rental_urban_legend: {
+    label: "レンタル：第7弾・都市伝説＆SCP怪異デッキ（40枚）",
+    ids: [
+      "n_hanako_san","n_hanako_san","n_teke_teke","n_teke_teke","n_two_am_knock","n_two_am_knock",
+      "n_cursed_chain","n_cursed_chain","n_shadow_person","n_shadow_person","n_static_tv","n_static_tv",
+      "n_red_mantle","n_red_mantle","n_ghost_photo","n_ghost_photo",
+      "r_kokkuri_san","r_kokkuri_san","r_doppelganger","r_doppelganger","r_red_room_popup","r_red_room_popup",
+      "r_jinmenken","r_jinmenken","r_tinfoil_hat","r_tinfoil_hat","r_cursed_doll","r_cursed_doll",
+      "trend_midnight_stream","trend_liminal_space","trap_cursed_url","trap_mary_phone","trap_cognitohazard",
+      "sr_eight_feet_tall","sr_kuchisake_onna","sr_scp_096_shyguy","sr_amnesia_agent",
+      "ur_scp_173_statue","ur_analog_horror_tape","god_redacted_entity"
     ]
   },
   rental_admin: {
@@ -593,6 +655,27 @@ const CPU_BOSSES = {
       "god_singularity","god_singularity","god_unplug_server"
     ]
   },
+  scp_director: {
+    id: "scp_director",
+    name: "O5評議会・機密管理官（[REDACTED]収容違反）",
+    difficulty: "★★★ 上級",
+    reward: 950,
+    startHp: 30,
+    introQuote: "「警告：収容レベルKeterのネット怪談が脱走した。記憶処理の準備を。」",
+    winQuote: "「データ削除済み……この対戦記録は財団データベースから抹消された……」",
+    passiveDesc: "【ボス特性】認識災害フィールド：ターン開始時、プレイヤーのミーム1体の鮮度-1＆味方都市伝説1体の攻撃+1",
+    deckLabel: "第7弾・都市伝説＆SCP収容違反デッキ",
+    ids: [
+      "n_hanako_san","n_hanako_san","n_teke_teke","n_teke_teke","n_two_am_knock","n_two_am_knock",
+      "n_cursed_chain","n_cursed_chain","n_shadow_person","n_shadow_person","n_static_tv","n_static_tv",
+      "r_kokkuri_san","r_kokkuri_san","r_doppelganger","r_doppelganger","r_red_room_popup","r_red_room_popup",
+      "r_jinmenken","r_jinmenken","r_tinfoil_hat","r_tinfoil_hat","r_cursed_doll","r_cursed_doll",
+      "trend_midnight_stream","trend_liminal_space","trap_cursed_url","trap_mary_phone","trap_cognitohazard",
+      "sr_eight_feet_tall","sr_kuchisake_onna","sr_scp_096_shyguy","sr_amnesia_agent","sr_kunekune",
+      "ur_scp_173_statue","ur_backrooms_noclip","ur_analog_horror_tape",
+      "god_redacted_entity","god_redacted_entity","god_kisaragi_station"
+    ]
+  },
   god_admin: {
     id: "god_admin",
     name: "【裏ボス】インターネット運営・神（GOD3種降臨）",
@@ -616,6 +699,40 @@ const CPU_BOSSES = {
 
 
 const FUSION_RECIPES = [
+  {
+    id: "fusion_keter_containment_breach",
+    materials: ["ur_scp_173_statue", "sr_scp_096_shyguy"],
+    result: {
+      id: "fused_keter_anomaly",
+      name: "【合体】Keterクラス複合収容違反",
+      type: "meme",
+      era: "都市伝説",
+      rarity: "UR",
+      cost: 0,
+      atk: 8,
+      hp: 7,
+      freshness: 5,
+      icon: "☣️",
+      desc: "【合体進化】瞬き厳禁の彫刻×顔を見てはいけない男！即攻撃＆無敵バリア＆相手ミーム1体消滅＆相手本体に2ダメージ！"
+    }
+  },
+  {
+    id: "fusion_midnight_urban_legend",
+    materials: ["sr_eight_feet_tall", "n_hanako_san"],
+    result: {
+      id: "fused_nightmare_queen",
+      name: "【合体】令和の都市伝説・怪異の女王",
+      type: "meme",
+      era: "都市伝説",
+      rarity: "SR",
+      cost: 0,
+      atk: 6,
+      hp: 6,
+      freshness: 5,
+      icon: "👻",
+      desc: "【合体進化】八尺様×トイレの花子さん！即攻撃＆相手全ミームの鮮度-1＆メンタル4回復＆1枚ドロー！"
+    }
+  },
   {
     id: "fusion_ai_swarm",
     materials: ["sr_spam_bot_factory", "n_local_llm"],
@@ -890,7 +1007,7 @@ const FUSION_RECIPES = [
   }
 ];
 
-const APP_VERSION = "v3.7";
+const APP_VERSION = "v3.8";
 
 const UPDATE_LOGS = [
   {

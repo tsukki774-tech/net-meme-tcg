@@ -1414,6 +1414,7 @@ window.addEventListener("error", function(ev) {
     var tab4 = document.getElementById("tab-pack-4");
     var tab5 = document.getElementById("tab-pack-5");
     var tab6 = document.getElementById("tab-pack-6");
+    var tab7 = document.getElementById("tab-pack-7");
     var pVisual = document.getElementById("preview-pack-visual");
     var pEmblem = document.getElementById("preview-pack-emblem");
     var pTitle = document.getElementById("preview-pack-title");
@@ -1426,7 +1427,8 @@ window.addEventListener("error", function(ev) {
     if (tab4) tab4.classList.remove("active", "vol4");
     if (tab5) tab5.classList.remove("active", "vol5");
     if (tab6) tab6.classList.remove("active", "vol6");
-    pVisual.classList.remove("vol2", "vol3", "vol4", "vol5", "vol6");
+    if (tab7) tab7.classList.remove("active", "vol7");
+    pVisual.classList.remove("vol2", "vol3", "vol4", "vol5", "vol6", "vol7");
 
     if (packNo === 1) {
       tab1.classList.add("active");
@@ -1457,12 +1459,18 @@ window.addEventListener("error", function(ev) {
       pEmblem.innerText = "📱";
       pTitle.innerText = "VOL.5 SOSHAGE";
       pSub.innerHTML = "第5弾：スマホ・ソシャゲ＆SNSバズ編（全" + count + "種）<br>新システム『トレンド』『伏せ構文』＆GOD2種収録！";
-    } else {
+    } else if (packNo === 6) {
       if (tab6) tab6.classList.add("active", "vol6");
       pVisual.classList.add("vol6");
       pEmblem.innerText = "🤖";
       pTitle.innerText = "VOL.6 AI & TECH";
       pSub.innerHTML = "第6弾：AI・テクノロジー＆未来ネット編（全" + count + "種）<br>学習コピー＆シンギュラリティGOD2種収録！";
+    } else {
+      if (tab7) tab7.classList.add("active", "vol7");
+      pVisual.classList.add("vol7");
+      pEmblem.innerText = "👻";
+      pTitle.innerText = "VOL.7 URBAN LEGEND";
+      pSub.innerHTML = "第7弾：都市伝説・SCP＆ネット怪談編（全" + count + "種）<br>次元追放・認識災害＆深淵GOD2種収録！";
     }
   }
 
@@ -1472,6 +1480,7 @@ window.addEventListener("error", function(ev) {
   _on("tab-pack-4", "click", function() { selectPackTab(4); });
   _on("tab-pack-5", "click", function() { selectPackTab(5); });
   _on("tab-pack-6", "click", function() { selectPackTab(6); });
+  _on("tab-pack-7", "click", function() { selectPackTab(7); });
 
   function renderPackCardListModal() {
     var packCards = ALL_CARDS.filter(function(c) { return c.pack === selectedPackNo; });
@@ -1484,7 +1493,8 @@ window.addEventListener("error", function(ev) {
       3: "📋 第3弾：アニメミーム＆名言編",
       4: "📋 第4弾：ゲーム＆実況者・RTA編",
       5: "📋 第5弾：スマホ・ソシャゲ＆SNSバズ編",
-      6: "📋 第6弾：AI・テクノロジー＆未来ネット編"
+      6: "📋 第6弾：AI・テクノロジー＆未来ネット編",
+      7: "📋 第7弾：都市伝説・SCP＆ネット怪談編"
     };
     document.getElementById("modal-pack-title").innerText =
       (packTitles[selectedPackNo] || "📋 パック一覧") + "（全" + packCards.length + "種）";
@@ -2172,9 +2182,9 @@ window.addEventListener("error", function(ev) {
     document.getElementById("pack-result-area").innerHTML = "";
     document.getElementById("stage-after-buttons").style.display = "none";
 
-    visual.className = "real-pack ready-to-tear" + (selectedPackNo === 2 ? " vol2" : (selectedPackNo === 3 ? " vol3" : (selectedPackNo === 4 ? " vol4" : (selectedPackNo === 5 ? " vol5" : (selectedPackNo === 6 ? " vol6" : "")))));
-    emblem.innerText = selectedPackNo === 1 ? "🌐" : (selectedPackNo === 2 ? "🔥" : (selectedPackNo === 3 ? "🎬" : (selectedPackNo === 4 ? "🎮" : (selectedPackNo === 5 ? "📱" : "🤖"))));
-    title.innerText = (selectedPackNo === 1 ? "VOL.1 BASIC" : (selectedPackNo === 2 ? "VOL.2 CHAOS" : (selectedPackNo === 3 ? "VOL.3 ANIME" : (selectedPackNo === 4 ? "VOL.4 GAME" : (selectedPackNo === 5 ? "VOL.5 SOSHAGE" : "VOL.6 AI & TECH"))))) + (packCount === 10 ? " ×10連" : "");
+    visual.className = "real-pack ready-to-tear" + (selectedPackNo === 2 ? " vol2" : (selectedPackNo === 3 ? " vol3" : (selectedPackNo === 4 ? " vol4" : (selectedPackNo === 5 ? " vol5" : (selectedPackNo === 6 ? " vol6" : (selectedPackNo === 7 ? " vol7" : ""))))));
+    emblem.innerText = selectedPackNo === 1 ? "🌐" : (selectedPackNo === 2 ? "🔥" : (selectedPackNo === 3 ? "🎬" : (selectedPackNo === 4 ? "🎮" : (selectedPackNo === 5 ? "📱" : (selectedPackNo === 6 ? "🤖" : "👻")))));
+    title.innerText = (selectedPackNo === 1 ? "VOL.1 BASIC" : (selectedPackNo === 2 ? "VOL.2 CHAOS" : (selectedPackNo === 3 ? "VOL.3 ANIME" : (selectedPackNo === 4 ? "VOL.4 GAME" : (selectedPackNo === 5 ? "VOL.5 SOSHAGE" : (selectedPackNo === 6 ? "VOL.6 AI & TECH" : "VOL.7 URBAN LEGEND")))))) + (packCount === 10 ? " ×10連" : "");
     sub.innerText = packCount === 10 ? "計50枚入り / SR以上1枚確定！" : "5枚入り / R以上1枚確定";
     bar.style.width = "0%";
     hint.innerText = "✂️ ここを右へスワイプ！";
@@ -4239,6 +4249,7 @@ window.addEventListener("error", function(ev) {
         rta_master: "grass",
         whale_ranker: "enjo",
         omega_ai: "chaos",
+        scp_director: "chaos",
         god_admin: "god"
       };
       p2Playmat = bossMats[state.currentBoss.id] || "chaos";
@@ -4669,6 +4680,7 @@ window.addEventListener("error", function(ev) {
       if (state.activeTrend.id === "trend_enjo_fire") bonus += 2;
       if (state.activeTrend.id === "trend_pickup_up" && meme.era === "ソシャゲ") bonus += 2;
       if (state.activeTrend.id === "trend_deepfake_chaos" && meme.era === "AI・テック") bonus += 2;
+      if (state.activeTrend.id === "trend_midnight_stream" && meme.era === "都市伝説") bonus += 2;
     }
     return Math.max(0, (meme.atk || 0) + bonus);
   }
@@ -4720,6 +4732,27 @@ window.addEventListener("error", function(ev) {
           actor.field = actor.field.filter(function(m) { return m.freshness > 0; });
           log("🚫 【伏せ構文発動】「ブロック＆通報」！" + payload.attacker.name + "の直接攻撃を無効化し、攻撃力-2＆鮮度-1！");
         }
+      } else if (eventType === "spell" && trap.id === "trap_cursed_url") {
+        fired = true;
+        cancelled = true;
+        if (actor.hand.length > 0) {
+          actor.hand.splice(Math.floor(Math.random() * actor.hand.length), 1);
+        }
+        log("🔗 【伏せ構文発動】「見てはいけないURL」！構文を無効化し、" + actor.name + "の手札1枚をブラクラ消滅させた！");
+      } else if (eventType === "direct_attack" && trap.id === "trap_mary_phone") {
+        fired = true;
+        cancelled = true;
+        if (payload && payload.attacker) {
+          var mIdx = actor.field.indexOf(payload.attacker);
+          if (mIdx !== -1) actor.field.splice(mIdx, 1);
+        }
+        actor.hp -= 2;
+        log("📞 【伏せ構文発動】「メリーさんの電話」！直接攻撃を無効化し攻撃ミーム消滅＋本体に2ダメージ！");
+      } else if (eventType === "summon" && trap.id === "trap_cognitohazard" && payload && payload.card) {
+        fired = true;
+        payload.card.freshness = 1;
+        payload.card.atk = Math.max(0, (payload.card.atk || 0) - 2);
+        log("🌀 【伏せ構文発動】「認識災害ミーム」！「" + payload.card.name + "」の鮮度を1にし攻撃力-2！");
       } else if (eventType === "direct_attack" && trap.id === "trap_copyright_ai") {
         fired = true;
         cancelled = true;
@@ -5089,6 +5122,20 @@ window.addEventListener("error", function(ev) {
     if (state.activeTrend && state.activeTrend.id === "trend_pickup_up") {
       p.hp = Math.min(20, p.hp + 1);
     }
+    if (state.activeTrend && state.activeTrend.id === "trend_midnight_stream") {
+      if (p.field.length > 0) {
+        var spook = p.field[Math.floor(Math.random() * p.field.length)];
+        spook.freshness--;
+      }
+      log("🕯️ 【トレンド：深夜2時の心霊生配信】怪異の気配で鮮度減少＆都市伝説ATK+2！");
+    }
+    if (state.activeTrend && state.activeTrend.id === "trend_liminal_space") {
+      p.hp = Math.min(20, p.hp + 1);
+    }
+    if (state.activeTrend && state.activeTrend.id === "trend_chain_mail" && p.hand.length >= 3) {
+      p.hp -= 1;
+      log("✉️ 【トレンド：不幸の手紙拡散チェーン】手札3枚以上のためメンタルに1ダメージ！");
+    }
     var midnightEras = ["2ch", "ニコニコ", "例のアレ", "ソシャゲ", "AI・テック"];
     p.field.forEach(function(m) {
       m.isBuzz = false;
@@ -5111,6 +5158,19 @@ window.addEventListener("error", function(ev) {
 
   function triggerBossPassive(boss) {
     var cpu = state.p2;
+    if (boss.id === "scp_director") {
+      if (state.p1.field.length > 0) {
+        var p1Victim = state.p1.field[Math.floor(Math.random() * state.p1.field.length)];
+        p1Victim.freshness--;
+        if (p1Victim.freshness <= 0) state.p1.field.splice(state.p1.field.indexOf(p1Victim), 1);
+      }
+      var ulUnits = cpu.field.filter(function(m) { return m.era === "都市伝説"; });
+      if (ulUnits.length > 0) {
+        var ulBuff = ulUnits[Math.floor(Math.random() * ulUnits.length)];
+        ulBuff.atk += 1;
+        log("👁️‍🗨️ 【ボス特性】認識災害フィールド：プレイヤー盤面の鮮度-1＆「" + ulBuff.name + "」の攻撃力+1！");
+      }
+    }
     if (boss.id === "omega_ai") {
       var aiUnits = cpu.field.filter(function(m) { return m.era === "AI・テック"; });
       var p1MaxAtk = state.p1.field.reduce(function(mx, m) { return Math.max(mx, getEffectiveAtk(m)); }, 0);

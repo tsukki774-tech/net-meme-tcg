@@ -81,6 +81,7 @@
     .pack-tab.active.vol4 { border-color: #00ff88; background: #0d3b26; box-shadow: 0 0 12px rgba(0,255,136,0.5); }
     .pack-tab.active.vol5 { border-color: #ff6b9d; background: #3b1228; box-shadow: 0 0 14px rgba(255,107,157,0.55); }
     .pack-tab.active.vol6 { border-color: #00d2ff; background: #0c2b45; box-shadow: 0 0 14px rgba(0,210,255,0.6); }
+    .pack-tab.active.vol7 { border-color: #a855f7; background: #26103d; box-shadow: 0 0 14px rgba(168,85,247,0.65); }
     .pack-center { text-align: center; }
     .pack-btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 15px; }
 
@@ -129,6 +130,11 @@
       background: linear-gradient(135deg, #07192f 0%, #0d4b7a 45%, #00f2fe 100%);
       border-color: #70e1f5;
       box-shadow: 0 10px 28px rgba(0, 210, 255, 0.55), inset 0 0 22px rgba(255, 255, 255, 0.3);
+    }
+    .real-pack.vol7 {
+      background: linear-gradient(135deg, #140724 0%, #4c1d95 48%, #dc2626 100%);
+      border-color: #c084fc;
+      box-shadow: 0 10px 28px rgba(168, 85, 247, 0.6), inset 0 0 22px rgba(255, 255, 255, 0.25);
     }
     .pack-crimp-top, .pack-crimp-bottom {
       height: 22px; width: 100%;
@@ -932,7 +938,7 @@
     }
 
   
-    /* v3.7.8 iPadOS Chrome/Safari 完全互換タッチ・スクロールCSS */
+    /* v3.8.8 iPadOS Chrome/Safari 完全互換タッチ・スクロールCSS */
     html, body {
       overflow-y: auto !important;
       overflow-x: hidden !important;
@@ -961,7 +967,7 @@
     }
 
   
-    /* v3.7.8 ホーム画面・カオスネット掲示板＆弾幕タイムライン背景 */
+    /* v3.8.8 ホーム画面・カオスネット掲示板＆弾幕タイムライン背景 */
     #home-chaos-bg {
       position: fixed;
       top: 0;
@@ -1056,7 +1062,7 @@
 
 
     /* ============================================================
-       v3.7.0 新サイバー・ネオン3カラム・ホーム画面UI
+       v3.8.0 新サイバー・ネオン3カラム・ホーム画面UI
        ============================================================ */
     #home-screen {
       max-width: none !important;
@@ -1596,7 +1602,7 @@
     }
 
   
-    /* ================= デュアル・プレイマット・アリーナ（新バトルUI v3.7） ================= */
+    /* ================= デュアル・プレイマット・アリーナ（新バトルUI v3.8） ================= */
     #game-screen.arena-v2 {
       gap: 4px;
       padding: 6px 8px 8px 8px;
@@ -2492,11 +2498,11 @@
             <button type="button" id="btn-toggle-sound" class="cyber-mini-btn cyber-panel-cyan" title="効果音 ON/OFF 切替">🔊 音ON</button>
           </div>
 
-          <div class="cyber-event-card cyber-panel-cyan" onclick="document.getElementById('nav-pack').click(); setTimeout(function(){ var t6=document.getElementById('tab-pack-6'); if(t6) t6.click(); }, 50);">
-            <span class="cyber-pill-badge cyber-pill-event">NEW VOL.6</span>
+          <div class="cyber-event-card cyber-panel-cyan" onclick="document.getElementById('nav-pack').click(); setTimeout(function(){ var t7=document.getElementById('tab-pack-7'); if(t7) t7.click(); }, 50);">
+            <span class="cyber-pill-badge cyber-pill-event">NEW VOL.7</span>
             <div class="cyber-event-hint">◀ タップでパックへ</div>
-            <div class="cyber-event-title">🤖 第6弾AI＆未来ネット編</div>
-            <div class="cyber-event-desc">学習コピー＆シンギュラリティ！</div>
+            <div class="cyber-event-title">👻 第7弾都市伝説＆SCP編</div>
+            <div class="cyber-event-desc">次元追放＆深淵怪談GOD降臨！</div>
           </div>
         </div>
 
@@ -2761,6 +2767,7 @@
       <button id="tab-pack-4" class="pack-tab">🎮 第4弾：ゲーム＆RTA編</button>
       <button id="tab-pack-5" class="pack-tab">📱 第5弾：ソシャゲ＆SNSバズ編</button>
       <button id="tab-pack-6" class="pack-tab">🤖 第6弾：AI・テクノロジー編</button>
+      <button id="tab-pack-7" class="pack-tab">👻 第7弾：都市伝説＆SCP編</button>
     </div>
 
     <div class="pack-center">
@@ -3310,7 +3317,7 @@
     </div>
   </div>
 
-  <div id="ver-stamp-badge">v3.7.8</div>
+  <div id="ver-stamp-badge">v3.8.8</div>
   <!-- インライン統合スクリプト（キャッシュ完全回避・即時実行版） -->
   <script>
 // cards.js - カード一覧・レンタルデッキ・ミッションデータ定義
@@ -3656,7 +3663,56 @@ const ALL_CARDS = [
   { id: "n_token_limit", pack: 6, name: "トークン上限到達（会話がリセット）", type: "spell", era: "AI・テック", rarity: "N", cost: 1, icon: "🧱", desc: "相手ミーム1体に2ダメージを与える。" },
   { id: "n_copy_bot_token", pack: 6, name: "自動生成コピーボット", type: "meme", era: "AI・テック", rarity: "N", cost: 0, atk: 1, hp: 1, freshness: 2, icon: "🤖", desc: "コスト0で展開できる軽量AIボット。" },
   { id: "n_gpu_fan_max", pack: 6, name: "冷却ファン全開（部屋がサウナ状態）", type: "spell", era: "AI・テック", rarity: "N", cost: 1, icon: "🌀", desc: "味方ミーム1体の攻撃力+2＆鮮度-1。" },
-  { id: "n_prompt_typo", pack: 6, name: "プロンプトの誤字で謎生物爆誕", type: "spell", era: "AI・テック", rarity: "N", cost: 1, icon: "🎲", desc: "味方ミーム1体のHP+3＆攻撃力+1。" }
+  { id: "n_prompt_typo", pack: 6, name: "プロンプトの誤字で謎生物爆誕", type: "spell", era: "AI・テック", rarity: "N", cost: 1, icon: "🎲", desc: "味方ミーム1体のHP+3＆攻撃力+1。" },
+
+  // ================= 第7弾：都市伝説・SCP・ネット怪談＆アナログホラー編（pack: 7 / 全34種） =================
+  // --- GOD (2種) ---
+  { id: "god_redacted_entity", pack: 7, name: "ネットの深淵・データ削除済み（[REDACTED]）", type: "meme", era: "都市伝説", rarity: "GOD", cost: 8, atk: 9, hp: 9, freshness: 5, icon: "👁️‍🗨️", desc: "【神降臨】召喚時：相手の手札2枚と場のミーム最大2体を次元消滅（破壊時効果無効）させ、自身に無敵バリア付与！" },
+  { id: "god_kisaragi_station", pack: 7, name: "きさらぎ駅終着点（異界行き最終電車）", type: "spell", era: "都市伝説", rarity: "GOD", cost: 6, icon: "🚉", desc: "【神構文】お互いの手札を全て山札に戻してシャッフルし、相手盤面を全消滅＋自分は3枚ドロー＋相手本体に4ダメージ！" },
+
+  // --- トレンドカード（3種） ---
+  { id: "trend_midnight_stream", pack: 7, name: "【トレンド】深夜2時の心霊生配信", type: "trend", era: "都市伝説", rarity: "SR", cost: 2, icon: "🕯️", desc: "【トレンド】場にある間、お互いのターン開始時に場のランダムなミーム1体の鮮度を-1し、自分の「都市伝説」ミームの攻撃力+2！" },
+  { id: "trend_liminal_space", pack: 7, name: "【トレンド】リミナルスペース（既視感の迷宮）", type: "trend", era: "都市伝説", rarity: "SR", cost: 2, icon: "🚪", desc: "【トレンド】場にある間、お互いのミームは召喚したターンに攻撃できず、毎ターン終了時に自分のメンタルを1回復！" },
+  { id: "trend_chain_mail", pack: 7, name: "【トレンド】不幸の手紙拡散チェーン", type: "trend", era: "都市伝説", rarity: "R", cost: 2, icon: "✉️", desc: "【トレンド】場にある間、お互いのターン開始時に手札が3枚以上あるプレイヤーはメンタルに1ダメージを受ける！" },
+
+  // --- 伏せ構文（3種） ---
+  { id: "trap_cursed_url", pack: 7, name: "【伏せ】見てはいけないURL（ブラクラ踏んだ）", type: "trap", era: "都市伝説", rarity: "UR", cost: 2, icon: "🔗", desc: "【伏せ構文】相手が構文（スペル）を発動した時に自動発動！その効果を無効化し、相手の手札を1枚ランダムに消滅させる！" },
+  { id: "trap_mary_phone", pack: 7, name: "【伏せ】メリーさんの電話（今あなたの後ろにいるの）", type: "trap", era: "都市伝説", rarity: "SR", cost: 2, icon: "📞", desc: "【伏せ構文】相手ミームが直接攻撃してきた時に自動発動！攻撃を無効化し、その攻撃ミームを消滅させ相手本体に2ダメージ！" },
+  { id: "trap_cognitohazard", pack: 7, name: "【伏せ】認識災害ミーム（記憶処理クラスA）", type: "trap", era: "都市伝説", rarity: "R", cost: 1, icon: "🌀", desc: "【伏せ構文】相手がミームを召喚した時に自動発動！そのミームの鮮度を1にし、攻撃力を-2する！" },
+
+  // --- UR (3種) ---
+  { id: "ur_scp_173_statue", pack: 7, name: "瞬き厳禁の彫刻（絶対に目を離すな）", type: "meme", era: "都市伝説", rarity: "UR", cost: 4, atk: 5, hp: 4, freshness: 4, icon: "🗿", desc: "召喚時：相手の場のミーム1体を行動不能（次ターン攻撃不可）にし、自身に無敵バリアを付与！" },
+  { id: "ur_backrooms_noclip", pack: 7, name: "裏部屋への壁抜け（Backrooms Level 0）", type: "spell", era: "都市伝説", rarity: "UR", cost: 3, icon: "🟨", desc: "相手ミーム1体を異次元へ追放消滅させ、自分の山札から「都市伝説」カードを1枚手札に加える！" },
+  { id: "ur_analog_horror_tape", pack: 7, name: "呪いのVHSテープ（視聴後7日で…）", type: "meme", era: "都市伝説", rarity: "UR", cost: 5, atk: 4, hp: 6, freshness: 5, icon: "📼", desc: "召喚時：相手場の全ミームの鮮度を-2し、鮮度0以下で消滅した数×2ダメージを相手本体に与える！" },
+
+  // --- SR (5種) ---
+  { id: "sr_eight_feet_tall", pack: 7, name: "八尺様（ぽぽぽ…の怪異）", type: "meme", era: "都市伝説", rarity: "SR", cost: 4, atk: 4, hp: 5, freshness: 4, icon: "👒", desc: "召喚時：コスト3以下の相手ミーム1体を連れ去り消滅させ、自分のメンタルを2回復する！" },
+  { id: "sr_kuchisake_onna", pack: 7, name: "口裂け女（ワタシ、キレイ？）", type: "meme", era: "都市伝説", rarity: "SR", cost: 3, atk: 4, hp: 3, freshness: 3, icon: "😷", desc: "召喚時：相手ミーム1体の攻撃力を半分にするか、相手本体に2ダメージを与える（相手場のミーム優先）！" },
+  { id: "sr_scp_096_shyguy", pack: 7, name: "顔を見てはいけない男（絶叫追跡者）", type: "meme", era: "都市伝説", rarity: "SR", cost: 4, atk: 6, hp: 3, freshness: 3, icon: "😱", desc: "召喚時：相手ミーム1体に3ダメージを与え、そのミームを倒したら自分の攻撃力+2＆1枚ドロー！" },
+  { id: "sr_amnesia_agent", pack: 7, name: "財団の記憶処理エージェント", type: "spell", era: "都市伝説", rarity: "SR", cost: 2, icon: "🕶️", desc: "相手ミーム1体のバフ・無敵バリアを全て消去して初期値（ATK2/HP2）に戻し、自分は1枚ドロー！" },
+  { id: "sr_kunekune", pack: 7, name: "田んぼのくねくね（正体を見たら狂気）", type: "spell", era: "都市伝説", rarity: "SR", cost: 2, icon: "〰️", desc: "相手の手札を1枚ランダムに破棄し、相手ミーム1体の攻撃力-2＆鮮度-1！" },
+
+  // --- R (9種) ---
+  { id: "r_kokkuri_san", pack: 7, name: "こっくりさん（10円玉が勝手に動く）", type: "spell", era: "都市伝説", rarity: "R", cost: 2, icon: "🪙", desc: "山札の上から2枚ドローし、自分のメンタルに1ダメージ受ける（禁断の予言）。" },
+  { id: "r_doppelganger", pack: 7, name: "ドッペルゲンガー（もう一人の自分）", type: "meme", era: "都市伝説", rarity: "R", cost: 3, atk: 2, hp: 3, freshness: 3, icon: "👥", desc: "召喚時：自分の場の他の味方ミーム1体と同じ攻撃力・HPに変化する！" },
+  { id: "r_red_room_popup", pack: 7, name: "赤い部屋のポップアップ（あなたは好きですか？）", type: "spell", era: "都市伝説", rarity: "R", cost: 2, icon: "🟥", desc: "相手ミーム1体に3ダメージを与え、相手の手札が4枚以上なら相手本体にも2ダメージ！" },
+  { id: "r_jinmenken", pack: 7, name: "高速道路の人面犬（ほっといてくれ）", type: "meme", era: "都市伝説", rarity: "R", cost: 2, atk: 3, hp: 2, freshness: 4, icon: "🐕", desc: "コスト2・攻撃力3の高速アタッカー。召喚時：山札から1枚ドローする。" },
+  { id: "r_tinfoil_hat", pack: 7, name: "アルミホイル帽子の陰謀論者", type: "meme", era: "都市伝説", rarity: "R", cost: 2, atk: 1, hp: 5, freshness: 4, icon: "🛸", desc: "召喚時：自身に無敵バリアを付与し、相手の伏せ構文を1枚ランダムに破壊する！" },
+  { id: "r_cursed_doll", pack: 7, name: "髪が伸びる日本人形（捨てても戻る）", type: "meme", era: "都市伝説", rarity: "R", cost: 2, atk: 2, hp: 3, freshness: 5, icon: "🎎", desc: "鮮度5の執念ユニット。召喚時：相手ミーム1体の鮮度を-1し自分のメンタル1回復。" },
+  { id: "r_404_ghost_page", pack: 7, name: "存在しないはずの404アーカイブ", type: "spell", era: "都市伝説", rarity: "R", cost: 1, icon: "🕸️", desc: "自分のギガを+1回復し、山札から1枚ドローする。" },
+  { id: "r_sleep_paralysis", pack: 7, name: "金縛りの黒い影（ベッドの足元）", type: "spell", era: "都市伝説", rarity: "R", cost: 2, icon: "👤", desc: "相手ミーム1体を行動不能にし、攻撃力を-2する！" },
+  { id: "r_ufo_abduction", pack: 7, name: "キャトルミューティレーション（UFO誘拐）", type: "spell", era: "都市伝説", rarity: "R", cost: 2, icon: "🛸", desc: "相手ミーム1体のHPを1にし、自分の「都市伝説」ミーム全体の攻撃力+1！" },
+
+  // --- N (9種) ---
+  { id: "n_hanako_san", pack: 7, name: "トイレの花子さん（3番目の個室）", type: "meme", era: "都市伝説", rarity: "N", cost: 1, atk: 2, hp: 2, freshness: 3, icon: "🚪", desc: "召喚時：相手本体に1ダメージを与える基本怪異ユニット。" },
+  { id: "n_teke_teke", pack: 7, name: "テケテケ（猛スピード追跡）", type: "meme", era: "都市伝説", rarity: "N", cost: 1, atk: 3, hp: 1, freshness: 2, icon: "💨", desc: "コスト1で攻撃力3の速攻怪談ミーム。" },
+  { id: "n_two_am_knock", pack: 7, name: "深夜のドアノック音（誰もいない）", type: "spell", era: "都市伝説", rarity: "N", cost: 1, icon: "✊", desc: "相手ミーム1体の攻撃力を-2し、鮮度を-1する。" },
+  { id: "n_cursed_chain", pack: 7, name: "「この投稿を回さないと…」コピペ", type: "spell", era: "都市伝説", rarity: "N", cost: 1, icon: "📲", desc: "相手本体に2ダメージを与え、自分のメンタル1回復。" },
+  { id: "n_mirror_444", pack: 7, name: "午前4時44分の合わせ鏡", type: "spell", era: "都市伝説", rarity: "N", cost: 1, icon: "🪞", desc: "味方ミーム1体の攻撃力+2＆鮮度-1。" },
+  { id: "n_shadow_person", pack: 7, name: "視界の端に映る黒い人影", type: "meme", era: "都市伝説", rarity: "N", cost: 1, atk: 1, hp: 3, freshness: 3, icon: "🖤", desc: "召喚時：自分のメンタルを2回復する。" },
+  { id: "n_static_tv", pack: 7, name: "砂嵐の深夜テレビ画面", type: "meme", era: "都市伝説", rarity: "N", cost: 2, atk: 2, hp: 3, freshness: 3, icon: "📺", desc: "召喚時：1枚ドローする安定の怪談ユニット。" },
+  { id: "n_red_mantle", pack: 7, name: "赤マント青マントの選択", type: "spell", era: "都市伝説", rarity: "N", cost: 1, icon: "🧣", desc: "相手ミーム1体に2ダメージを与える。" },
+  { id: "n_ghost_photo", pack: 7, name: "心霊写真の白い手（肩に誰かいる）", type: "spell", era: "都市伝説", rarity: "N", cost: 1, icon: "📷", desc: "味方ミーム1体のHP+3＆攻撃力+1。" }
 
 ];
 
@@ -3697,6 +3753,19 @@ const RENTAL_DECKS = {
       "trend_ai_art_war","trend_gpu_shortage","trap_captcha_robot","trap_prompt_injection","trap_copyright_ai",
       "sr_hallucination","sr_spam_bot_factory","sr_ai_voice_cover","sr_blockchain_nft",
       "ur_deepfake_master","ur_god_prompt","god_singularity"
+    ]
+  },
+  rental_urban_legend: {
+    label: "レンタル：第7弾・都市伝説＆SCP怪異デッキ（40枚）",
+    ids: [
+      "n_hanako_san","n_hanako_san","n_teke_teke","n_teke_teke","n_two_am_knock","n_two_am_knock",
+      "n_cursed_chain","n_cursed_chain","n_shadow_person","n_shadow_person","n_static_tv","n_static_tv",
+      "n_red_mantle","n_red_mantle","n_ghost_photo","n_ghost_photo",
+      "r_kokkuri_san","r_kokkuri_san","r_doppelganger","r_doppelganger","r_red_room_popup","r_red_room_popup",
+      "r_jinmenken","r_jinmenken","r_tinfoil_hat","r_tinfoil_hat","r_cursed_doll","r_cursed_doll",
+      "trend_midnight_stream","trend_liminal_space","trap_cursed_url","trap_mary_phone","trap_cognitohazard",
+      "sr_eight_feet_tall","sr_kuchisake_onna","sr_scp_096_shyguy","sr_amnesia_agent",
+      "ur_scp_173_statue","ur_analog_horror_tape","god_redacted_entity"
     ]
   },
   rental_admin: {
@@ -3908,6 +3977,27 @@ const CPU_BOSSES = {
       "god_singularity","god_singularity","god_unplug_server"
     ]
   },
+  scp_director: {
+    id: "scp_director",
+    name: "O5評議会・機密管理官（[REDACTED]収容違反）",
+    difficulty: "★★★ 上級",
+    reward: 950,
+    startHp: 30,
+    introQuote: "「警告：収容レベルKeterのネット怪談が脱走した。記憶処理の準備を。」",
+    winQuote: "「データ削除済み……この対戦記録は財団データベースから抹消された……」",
+    passiveDesc: "【ボス特性】認識災害フィールド：ターン開始時、プレイヤーのミーム1体の鮮度-1＆味方都市伝説1体の攻撃+1",
+    deckLabel: "第7弾・都市伝説＆SCP収容違反デッキ",
+    ids: [
+      "n_hanako_san","n_hanako_san","n_teke_teke","n_teke_teke","n_two_am_knock","n_two_am_knock",
+      "n_cursed_chain","n_cursed_chain","n_shadow_person","n_shadow_person","n_static_tv","n_static_tv",
+      "r_kokkuri_san","r_kokkuri_san","r_doppelganger","r_doppelganger","r_red_room_popup","r_red_room_popup",
+      "r_jinmenken","r_jinmenken","r_tinfoil_hat","r_tinfoil_hat","r_cursed_doll","r_cursed_doll",
+      "trend_midnight_stream","trend_liminal_space","trap_cursed_url","trap_mary_phone","trap_cognitohazard",
+      "sr_eight_feet_tall","sr_kuchisake_onna","sr_scp_096_shyguy","sr_amnesia_agent","sr_kunekune",
+      "ur_scp_173_statue","ur_backrooms_noclip","ur_analog_horror_tape",
+      "god_redacted_entity","god_redacted_entity","god_kisaragi_station"
+    ]
+  },
   god_admin: {
     id: "god_admin",
     name: "【裏ボス】インターネット運営・神（GOD3種降臨）",
@@ -3931,6 +4021,40 @@ const CPU_BOSSES = {
 
 
 const FUSION_RECIPES = [
+  {
+    id: "fusion_keter_containment_breach",
+    materials: ["ur_scp_173_statue", "sr_scp_096_shyguy"],
+    result: {
+      id: "fused_keter_anomaly",
+      name: "【合体】Keterクラス複合収容違反",
+      type: "meme",
+      era: "都市伝説",
+      rarity: "UR",
+      cost: 0,
+      atk: 8,
+      hp: 7,
+      freshness: 5,
+      icon: "☣️",
+      desc: "【合体進化】瞬き厳禁の彫刻×顔を見てはいけない男！即攻撃＆無敵バリア＆相手ミーム1体消滅＆相手本体に2ダメージ！"
+    }
+  },
+  {
+    id: "fusion_midnight_urban_legend",
+    materials: ["sr_eight_feet_tall", "n_hanako_san"],
+    result: {
+      id: "fused_nightmare_queen",
+      name: "【合体】令和の都市伝説・怪異の女王",
+      type: "meme",
+      era: "都市伝説",
+      rarity: "SR",
+      cost: 0,
+      atk: 6,
+      hp: 6,
+      freshness: 5,
+      icon: "👻",
+      desc: "【合体進化】八尺様×トイレの花子さん！即攻撃＆相手全ミームの鮮度-1＆メンタル4回復＆1枚ドロー！"
+    }
+  },
   {
     id: "fusion_ai_swarm",
     materials: ["sr_spam_bot_factory", "n_local_llm"],
@@ -4205,7 +4329,7 @@ const FUSION_RECIPES = [
   }
 ];
 
-const APP_VERSION = "v3.7";
+const APP_VERSION = "v3.8";
 
 const UPDATE_LOGS = [
   {
@@ -4456,13 +4580,19 @@ window.CardEffects = {
       "n_storage_full", "n_battery_1pct", "n_wifi_lost",
       "ur_deepfake_master", "sr_hallucination", "sr_algorithm_ban",
       "r_dolphin_assistant", "r_crypto_crash", "r_deep_learning_loop",
-      "n_captcha_traffic", "n_ai_hands_6fingers", "n_chatgpt_sorry", "n_token_limit"
+      "n_captcha_traffic", "n_ai_hands_6fingers", "n_chatgpt_sorry", "n_token_limit",
+      "ur_scp_173_statue", "ur_backrooms_noclip", "sr_kuchisake_onna", "sr_scp_096_shyguy",
+      "sr_amnesia_agent", "sr_kunekune", "r_red_room_popup", "r_cursed_doll",
+      "r_sleep_paralysis", "r_ufo_abduction", "n_two_am_knock", "n_red_mantle"
     ];
     if (oppAnyIds.indexOf(id) !== -1) {
       return [{ side: "opp", label: "効果を与える相手ミーム" }];
     }
 
     // 相手ミーム1体（条件付きメタ・コスト制限）
+    if (id === "sr_eight_feet_tall") {
+      return [{ side: "opp", filter: function(m) { return (m.cost || 0) <= 3; }, label: "連れ去るコスト3以下の相手ミーム" }];
+    }
     if (id === "meta_anime_critic") {
       return [{ side: "opp", filter: function(m) { return m.era === "アニメ"; }, label: "消滅させる相手の「アニメ」ミーム" }];
     }
@@ -4517,7 +4647,8 @@ window.CardEffects = {
       "sr_speedrun_chart", "r_hitbox_bug", "r_double_jump",
       "n_wooden_sword", "n_easter_egg", "n_respawn_point",
       "ur_stamina_stone", "r_oshi_kantotsu", "n_login_bonus",
-      "ur_god_prompt", "r_vrchat_mute", "r_lora_finetune", "n_gpu_fan_max", "n_prompt_typo"
+      "ur_god_prompt", "r_vrchat_mute", "r_lora_finetune", "n_gpu_fan_max", "n_prompt_typo",
+      "r_doppelganger", "n_mirror_444", "n_ghost_photo"
     ];
     if (selfAnyIds.indexOf(id) !== -1) {
       return [{ side: "self", label: "効果を与える味方ミーム" }];
@@ -4982,6 +5113,131 @@ window.CardEffects = {
       } else {
         ctx.log("🐵 高額NFTサル画像！無敵バリアを付与！");
       }
+    }
+    // ================= 第7弾：都市伝説・SCP・ネット怪談 召喚時効果 =================
+    else if (card.id === "god_redacted_entity") {
+      card.shield = true;
+      for (var dh = 0; dh < 2; dh++) {
+        if (opp.hand.length > 0) opp.hand.splice(Math.floor(Math.random() * opp.hand.length), 1);
+      }
+      var erasedNames = [];
+      for (var df = 0; df < 2; df++) {
+        if (opp.field.length > 0) {
+          var rIdx = Math.floor(Math.random() * opp.field.length);
+          erasedNames.push(opp.field[rIdx].name);
+          opp.field.splice(rIdx, 1);
+        }
+      }
+      ctx.log("👁️‍🗨️ 【GOD降臨】データ削除済み（[REDACTED]）！相手手札2枚＆盤面（" + (erasedNames.join("・") || "なし") + "）を次元消滅＆無敵バリア付与！");
+    } else if (card.id === "ur_scp_173_statue") {
+      card.shield = true;
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].canAttack = false;
+        opp.field[t0].frozenTurns = 1;
+        ctx.log("🗿 瞬き厳禁の彫刻！「" + opp.field[t0].name + "」を硬直（行動不能）させ自身に無敵バリア付与！");
+      } else {
+        ctx.log("🗿 瞬き厳禁の彫刻！自身に無敵バリアを付与！");
+      }
+    } else if (card.id === "ur_analog_horror_tape") {
+      var vanishedCount = 0;
+      for (var vi = opp.field.length - 1; vi >= 0; vi--) {
+        opp.field[vi].freshness -= 2;
+        if (opp.field[vi].freshness <= 0) {
+          opp.field.splice(vi, 1);
+          vanishedCount++;
+        }
+      }
+      if (vanishedCount > 0) opp.hp -= vanishedCount * 2;
+      ctx.log("📼 呪いのVHSテープ！相手全体の鮮度-2（" + vanishedCount + "体消滅＆相手本体に" + (vanishedCount * 2) + "ダメージ）！");
+    } else if (card.id === "sr_eight_feet_tall") {
+      self.hp = Math.min(20, self.hp + 2);
+      if (t0 !== -1 && opp.field[t0] && (opp.field[t0].cost || 0) <= 3) {
+        var takenName = opp.field[t0].name;
+        opp.field.splice(t0, 1);
+        ctx.log("👒 八尺様！「" + takenName + "」を異界へ連れ去り消滅させメンタル2回復！");
+      } else {
+        ctx.log("👒 八尺様！メンタルを2回復！");
+      }
+    } else if (card.id === "sr_kuchisake_onna") {
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].atk = Math.floor(opp.field[t0].atk / 2);
+        ctx.log("😷 口裂け女！「" + opp.field[t0].name + "」の攻撃力を半分にした！");
+      } else {
+        opp.hp -= 2;
+        ctx.log("😷 口裂け女！相手本体に2ダメージ！");
+      }
+    } else if (card.id === "sr_scp_096_shyguy") {
+      if (t0 !== -1 && opp.field[t0]) {
+        var target096 = opp.field[t0];
+        if (target096.shield) {
+          target096.shield = false;
+          ctx.log("😱 顔を見てはいけない男！「" + target096.name + "」の無敵バリアを破壊！");
+        } else {
+          target096.hp -= 3;
+          if (target096.hp <= 0) {
+            opp.field.splice(t0, 1);
+            card.atk += 2;
+            ctx.drawCard(who);
+            ctx.log("😱 顔を見てはいけない男！「" + target096.name + "」を撃破しATK+2＆1枚ドロー！");
+          } else {
+            ctx.log("😱 顔を見てはいけない男！「" + target096.name + "」に3ダメージ！");
+          }
+        }
+      }
+    } else if (card.id === "r_doppelganger") {
+      if (t0 !== -1 && self.field[t0] && self.field[t0] !== card) {
+        card.atk = self.field[t0].atk;
+        card.hp = self.field[t0].hp;
+        ctx.log("👥 ドッペルゲンガー！「" + self.field[t0].name + "」と同じATK" + card.atk + "/HP" + card.hp + "に擬態！");
+      } else {
+        ctx.log("👥 ドッペルゲンガーが闇の中から現れた！");
+      }
+    } else if (card.id === "r_jinmenken") {
+      ctx.drawCard(who);
+      ctx.log("🐕 高速道路の人面犬！1枚ドロー！");
+    } else if (card.id === "r_tinfoil_hat") {
+      card.shield = true;
+      if (Array.isArray(opp.traps) && opp.traps.length > 0) {
+        var remTrap = opp.traps.splice(Math.floor(Math.random() * opp.traps.length), 1)[0];
+        ctx.log("🛸 アルミホイル帽子の陰謀論者！無敵バリア付与＆相手の伏せ構文「" + remTrap.name + "」を暴いて破壊！");
+      } else {
+        ctx.log("🛸 アルミホイル帽子の陰謀論者！電波を遮断し無敵バリアを付与！");
+      }
+    } else if (card.id === "r_cursed_doll") {
+      self.hp = Math.min(20, self.hp + 1);
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].freshness--;
+        if (opp.field[t0].freshness <= 0) opp.field.splice(t0, 1);
+      }
+      ctx.log("🎎 髪が伸びる日本人形！相手ミームの鮮度-1＆メンタル1回復！");
+    } else if (card.id === "n_hanako_san") {
+      opp.hp -= 1;
+      ctx.log("🚪 トイレの花子さん！相手本体に1ダメージ！");
+    } else if (card.id === "n_shadow_person") {
+      self.hp = Math.min(20, self.hp + 2);
+      ctx.log("🖤 視界の端に映る黒い人影！メンタルを2回復！");
+    } else if (card.id === "n_static_tv") {
+      ctx.drawCard(who);
+      ctx.log("📺 砂嵐の深夜テレビ画面！1枚ドロー！");
+    } else if (card.id === "fused_keter_anomaly") {
+      card.canAttack = true;
+      card.shield = true;
+      opp.hp -= 2;
+      if (opp.field.length > 0) {
+        var kDel = opp.field.splice(Math.floor(Math.random() * opp.field.length), 1)[0];
+        ctx.log("☣️ 【合体降臨】Keterクラス複合収容違反！「" + kDel.name + "」を消滅＋相手本体2ダメ＋無敵バリア＆即攻撃！");
+      } else {
+        ctx.log("☣️ 【合体降臨】Keterクラス複合収容違反！相手本体2ダメ＋無敵バリア＆即攻撃！");
+      }
+    } else if (card.id === "fused_nightmare_queen") {
+      card.canAttack = true;
+      self.hp = Math.min(20, self.hp + 4);
+      for (var nq = opp.field.length - 1; nq >= 0; nq--) {
+        opp.field[nq].freshness--;
+        if (opp.field[nq].freshness <= 0) opp.field.splice(nq, 1);
+      }
+      ctx.drawCard(who);
+      ctx.log("👻 【合体降臨】令和の都市伝説・怪異の女王！相手全体鮮度-1＆メンタル4回復＆1枚ドロー＆即攻撃！");
     } else if (card.id === "r_vrchat_mute") {
       if (t0 !== -1 && self.field[t0]) {
         self.field[t0].shield = true;
@@ -5731,6 +5987,119 @@ window.CardEffects = {
       if (t0 !== -1 && self.field[t0]) {
         self.field[t0].hp += 3; self.field[t0].atk += 1;
         ctx.log("🎲 プロンプトの誤字で謎生物爆誕！「" + self.field[t0].name + "」のHP+3＆攻撃力+1！");
+      }
+    }
+    // ================= 第7弾：都市伝説・SCP・ネット怪談 スペル効果 =================
+    else if (card.id === "god_kisaragi_station") {
+      while (self.hand.length > 0) self.deck.push(self.hand.pop());
+      while (opp.hand.length > 0) opp.deck.push(opp.hand.pop());
+      self.deck.sort(function() { return Math.random() - 0.5; });
+      opp.deck.sort(function() { return Math.random() - 0.5; });
+      opp.field = [];
+      opp.hp -= 4;
+      ctx.drawCard(who); ctx.drawCard(who); ctx.drawCard(who);
+      ctx.log("🚉 【GOD構文】きさらぎ駅終着点！両者の手札を異界へ送り相手盤面全消滅＋相手本体4ダメ＋3枚ドロー！");
+    } else if (card.id === "ur_backrooms_noclip") {
+      if (t0 !== -1 && opp.field[t0]) {
+        var brName = opp.field[t0].name;
+        opp.field.splice(t0, 1);
+        ctx.log("🟨 裏部屋への壁抜け！「" + brName + "」をBackroomsへ追放消滅！");
+      }
+      var ulIdx = self.deck.findIndex(function(c) { return c.era === "都市伝説"; });
+      if (ulIdx !== -1) {
+        var ulCard = self.deck.splice(ulIdx, 1)[0];
+        self.hand.push(ulCard);
+        ctx.log("🟨 山札から都市伝説「" + ulCard.name + "」を手札に引きずり込んだ！");
+      } else {
+        ctx.drawCard(who);
+      }
+    } else if (card.id === "sr_amnesia_agent") {
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].shield = false;
+        opp.field[t0].atk = 2;
+        opp.field[t0].hp = 2;
+        ctx.log("🕶️ 財団の記憶処理エージェント！「" + opp.field[t0].name + "」の記憶とバフを消去しATK2/HP2に初期化！");
+      }
+      ctx.drawCard(who);
+    } else if (card.id === "sr_kunekune") {
+      if (opp.hand.length > 0) {
+        opp.hand.splice(Math.floor(Math.random() * opp.hand.length), 1);
+      }
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].atk = Math.max(0, opp.field[t0].atk - 2);
+        opp.field[t0].freshness--;
+        if (opp.field[t0].freshness <= 0) opp.field.splice(t0, 1);
+      }
+      ctx.log("〰️ 田んぼのくねくね！相手手札1枚破棄＆相手ミーム攻撃-2・鮮度-1！");
+    } else if (card.id === "r_kokkuri_san") {
+      self.hp -= 1;
+      ctx.drawCard(who); ctx.drawCard(who);
+      ctx.log("🪙 こっくりさん！代償にメンタル1ダメージを受け山札から2枚ドロー！");
+    } else if (card.id === "r_red_room_popup") {
+      if (t0 !== -1 && opp.field[t0]) {
+        if (opp.field[t0].shield) {
+          opp.field[t0].shield = false;
+          ctx.log("🟥 赤い部屋のポップアップ！「" + opp.field[t0].name + "」の無敵バリアを破壊！");
+        } else {
+          opp.field[t0].hp -= 3;
+          if (opp.field[t0].hp <= 0) opp.field.splice(t0, 1);
+          ctx.log("🟥 赤い部屋のポップアップ！相手ミームに3ダメージ！");
+        }
+      }
+      if (opp.hand.length >= 4) {
+        opp.hp -= 2;
+        ctx.log("🟥 手札4枚以上のため赤い部屋が閉じず相手本体にも2ダメージ！");
+      }
+    } else if (card.id === "r_404_ghost_page") {
+      self.giga = Math.min(self.maxGiga, self.giga + 1);
+      ctx.drawCard(who);
+      ctx.log("🕸️ 存在しないはずの404アーカイブ！ギガ+1＆1枚ドロー！");
+    } else if (card.id === "r_sleep_paralysis") {
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].canAttack = false;
+        opp.field[t0].frozenTurns = 1;
+        opp.field[t0].atk = Math.max(0, opp.field[t0].atk - 2);
+        ctx.log("👤 金縛りの黒い影！「" + opp.field[t0].name + "」を行動不能＆攻撃力-2！");
+      }
+    } else if (card.id === "r_ufo_abduction") {
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].hp = 1;
+      }
+      self.field.forEach(function(m) { if (m.era === "都市伝説") m.atk += 1; });
+      ctx.log("🛸 キャトルミューティレーション！相手ミームのHPを1にし、味方「都市伝説」全体の攻撃力+1！");
+    } else if (card.id === "n_two_am_knock") {
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].atk = Math.max(0, opp.field[t0].atk - 2);
+        opp.field[t0].freshness--;
+        if (opp.field[t0].freshness <= 0) opp.field.splice(t0, 1);
+        ctx.log("✊ 深夜のドアノック音！相手ミーム攻撃-2＆鮮度-1！");
+      }
+    } else if (card.id === "n_cursed_chain") {
+      opp.hp -= 2;
+      self.hp = Math.min(20, self.hp + 1);
+      ctx.log("📲 「この投稿を回さないと…」コピペ！相手本体に2ダメージ＆自分メンタル1回復！");
+    } else if (card.id === "n_mirror_444") {
+      if (t0 !== -1 && self.field[t0]) {
+        self.field[t0].atk += 2;
+        self.field[t0].freshness--;
+        if (self.field[t0].freshness <= 0) self.field.splice(t0, 1);
+        ctx.log("🪞 午前4時44分の合わせ鏡！味方ミームの攻撃+2＆鮮度-1！");
+      }
+    } else if (card.id === "n_red_mantle") {
+      if (t0 !== -1 && opp.field[t0]) {
+        if (opp.field[t0].shield) {
+          opp.field[t0].shield = false;
+        } else {
+          opp.field[t0].hp -= 2;
+          if (opp.field[t0].hp <= 0) opp.field.splice(t0, 1);
+        }
+        ctx.log("🧣 赤マント青マントの選択！相手ミームに2ダメージ！");
+      }
+    } else if (card.id === "n_ghost_photo") {
+      if (t0 !== -1 && self.field[t0]) {
+        self.field[t0].hp += 3;
+        self.field[t0].atk += 1;
+        ctx.log("📷 心霊写真の白い手！「" + self.field[t0].name + "」のHP+3＆攻撃力+1！");
       }
     }
 
@@ -7156,6 +7525,7 @@ window.addEventListener("error", function(ev) {
     var tab4 = document.getElementById("tab-pack-4");
     var tab5 = document.getElementById("tab-pack-5");
     var tab6 = document.getElementById("tab-pack-6");
+    var tab7 = document.getElementById("tab-pack-7");
     var pVisual = document.getElementById("preview-pack-visual");
     var pEmblem = document.getElementById("preview-pack-emblem");
     var pTitle = document.getElementById("preview-pack-title");
@@ -7168,7 +7538,8 @@ window.addEventListener("error", function(ev) {
     if (tab4) tab4.classList.remove("active", "vol4");
     if (tab5) tab5.classList.remove("active", "vol5");
     if (tab6) tab6.classList.remove("active", "vol6");
-    pVisual.classList.remove("vol2", "vol3", "vol4", "vol5", "vol6");
+    if (tab7) tab7.classList.remove("active", "vol7");
+    pVisual.classList.remove("vol2", "vol3", "vol4", "vol5", "vol6", "vol7");
 
     if (packNo === 1) {
       tab1.classList.add("active");
@@ -7199,12 +7570,18 @@ window.addEventListener("error", function(ev) {
       pEmblem.innerText = "📱";
       pTitle.innerText = "VOL.5 SOSHAGE";
       pSub.innerHTML = "第5弾：スマホ・ソシャゲ＆SNSバズ編（全" + count + "種）<br>新システム『トレンド』『伏せ構文』＆GOD2種収録！";
-    } else {
+    } else if (packNo === 6) {
       if (tab6) tab6.classList.add("active", "vol6");
       pVisual.classList.add("vol6");
       pEmblem.innerText = "🤖";
       pTitle.innerText = "VOL.6 AI & TECH";
       pSub.innerHTML = "第6弾：AI・テクノロジー＆未来ネット編（全" + count + "種）<br>学習コピー＆シンギュラリティGOD2種収録！";
+    } else {
+      if (tab7) tab7.classList.add("active", "vol7");
+      pVisual.classList.add("vol7");
+      pEmblem.innerText = "👻";
+      pTitle.innerText = "VOL.7 URBAN LEGEND";
+      pSub.innerHTML = "第7弾：都市伝説・SCP＆ネット怪談編（全" + count + "種）<br>次元追放・認識災害＆深淵GOD2種収録！";
     }
   }
 
@@ -7214,6 +7591,7 @@ window.addEventListener("error", function(ev) {
   _on("tab-pack-4", "click", function() { selectPackTab(4); });
   _on("tab-pack-5", "click", function() { selectPackTab(5); });
   _on("tab-pack-6", "click", function() { selectPackTab(6); });
+  _on("tab-pack-7", "click", function() { selectPackTab(7); });
 
   function renderPackCardListModal() {
     var packCards = ALL_CARDS.filter(function(c) { return c.pack === selectedPackNo; });
@@ -7226,7 +7604,8 @@ window.addEventListener("error", function(ev) {
       3: "📋 第3弾：アニメミーム＆名言編",
       4: "📋 第4弾：ゲーム＆実況者・RTA編",
       5: "📋 第5弾：スマホ・ソシャゲ＆SNSバズ編",
-      6: "📋 第6弾：AI・テクノロジー＆未来ネット編"
+      6: "📋 第6弾：AI・テクノロジー＆未来ネット編",
+      7: "📋 第7弾：都市伝説・SCP＆ネット怪談編"
     };
     document.getElementById("modal-pack-title").innerText =
       (packTitles[selectedPackNo] || "📋 パック一覧") + "（全" + packCards.length + "種）";
@@ -7914,9 +8293,9 @@ window.addEventListener("error", function(ev) {
     document.getElementById("pack-result-area").innerHTML = "";
     document.getElementById("stage-after-buttons").style.display = "none";
 
-    visual.className = "real-pack ready-to-tear" + (selectedPackNo === 2 ? " vol2" : (selectedPackNo === 3 ? " vol3" : (selectedPackNo === 4 ? " vol4" : (selectedPackNo === 5 ? " vol5" : (selectedPackNo === 6 ? " vol6" : "")))));
-    emblem.innerText = selectedPackNo === 1 ? "🌐" : (selectedPackNo === 2 ? "🔥" : (selectedPackNo === 3 ? "🎬" : (selectedPackNo === 4 ? "🎮" : (selectedPackNo === 5 ? "📱" : "🤖"))));
-    title.innerText = (selectedPackNo === 1 ? "VOL.1 BASIC" : (selectedPackNo === 2 ? "VOL.2 CHAOS" : (selectedPackNo === 3 ? "VOL.3 ANIME" : (selectedPackNo === 4 ? "VOL.4 GAME" : (selectedPackNo === 5 ? "VOL.5 SOSHAGE" : "VOL.6 AI & TECH"))))) + (packCount === 10 ? " ×10連" : "");
+    visual.className = "real-pack ready-to-tear" + (selectedPackNo === 2 ? " vol2" : (selectedPackNo === 3 ? " vol3" : (selectedPackNo === 4 ? " vol4" : (selectedPackNo === 5 ? " vol5" : (selectedPackNo === 6 ? " vol6" : (selectedPackNo === 7 ? " vol7" : ""))))));
+    emblem.innerText = selectedPackNo === 1 ? "🌐" : (selectedPackNo === 2 ? "🔥" : (selectedPackNo === 3 ? "🎬" : (selectedPackNo === 4 ? "🎮" : (selectedPackNo === 5 ? "📱" : (selectedPackNo === 6 ? "🤖" : "👻")))));
+    title.innerText = (selectedPackNo === 1 ? "VOL.1 BASIC" : (selectedPackNo === 2 ? "VOL.2 CHAOS" : (selectedPackNo === 3 ? "VOL.3 ANIME" : (selectedPackNo === 4 ? "VOL.4 GAME" : (selectedPackNo === 5 ? "VOL.5 SOSHAGE" : (selectedPackNo === 6 ? "VOL.6 AI & TECH" : "VOL.7 URBAN LEGEND")))))) + (packCount === 10 ? " ×10連" : "");
     sub.innerText = packCount === 10 ? "計50枚入り / SR以上1枚確定！" : "5枚入り / R以上1枚確定";
     bar.style.width = "0%";
     hint.innerText = "✂️ ここを右へスワイプ！";
@@ -9981,6 +10360,7 @@ window.addEventListener("error", function(ev) {
         rta_master: "grass",
         whale_ranker: "enjo",
         omega_ai: "chaos",
+        scp_director: "chaos",
         god_admin: "god"
       };
       p2Playmat = bossMats[state.currentBoss.id] || "chaos";
@@ -10411,6 +10791,7 @@ window.addEventListener("error", function(ev) {
       if (state.activeTrend.id === "trend_enjo_fire") bonus += 2;
       if (state.activeTrend.id === "trend_pickup_up" && meme.era === "ソシャゲ") bonus += 2;
       if (state.activeTrend.id === "trend_deepfake_chaos" && meme.era === "AI・テック") bonus += 2;
+      if (state.activeTrend.id === "trend_midnight_stream" && meme.era === "都市伝説") bonus += 2;
     }
     return Math.max(0, (meme.atk || 0) + bonus);
   }
@@ -10462,6 +10843,27 @@ window.addEventListener("error", function(ev) {
           actor.field = actor.field.filter(function(m) { return m.freshness > 0; });
           log("🚫 【伏せ構文発動】「ブロック＆通報」！" + payload.attacker.name + "の直接攻撃を無効化し、攻撃力-2＆鮮度-1！");
         }
+      } else if (eventType === "spell" && trap.id === "trap_cursed_url") {
+        fired = true;
+        cancelled = true;
+        if (actor.hand.length > 0) {
+          actor.hand.splice(Math.floor(Math.random() * actor.hand.length), 1);
+        }
+        log("🔗 【伏せ構文発動】「見てはいけないURL」！構文を無効化し、" + actor.name + "の手札1枚をブラクラ消滅させた！");
+      } else if (eventType === "direct_attack" && trap.id === "trap_mary_phone") {
+        fired = true;
+        cancelled = true;
+        if (payload && payload.attacker) {
+          var mIdx = actor.field.indexOf(payload.attacker);
+          if (mIdx !== -1) actor.field.splice(mIdx, 1);
+        }
+        actor.hp -= 2;
+        log("📞 【伏せ構文発動】「メリーさんの電話」！直接攻撃を無効化し攻撃ミーム消滅＋本体に2ダメージ！");
+      } else if (eventType === "summon" && trap.id === "trap_cognitohazard" && payload && payload.card) {
+        fired = true;
+        payload.card.freshness = 1;
+        payload.card.atk = Math.max(0, (payload.card.atk || 0) - 2);
+        log("🌀 【伏せ構文発動】「認識災害ミーム」！「" + payload.card.name + "」の鮮度を1にし攻撃力-2！");
       } else if (eventType === "direct_attack" && trap.id === "trap_copyright_ai") {
         fired = true;
         cancelled = true;
@@ -10831,6 +11233,20 @@ window.addEventListener("error", function(ev) {
     if (state.activeTrend && state.activeTrend.id === "trend_pickup_up") {
       p.hp = Math.min(20, p.hp + 1);
     }
+    if (state.activeTrend && state.activeTrend.id === "trend_midnight_stream") {
+      if (p.field.length > 0) {
+        var spook = p.field[Math.floor(Math.random() * p.field.length)];
+        spook.freshness--;
+      }
+      log("🕯️ 【トレンド：深夜2時の心霊生配信】怪異の気配で鮮度減少＆都市伝説ATK+2！");
+    }
+    if (state.activeTrend && state.activeTrend.id === "trend_liminal_space") {
+      p.hp = Math.min(20, p.hp + 1);
+    }
+    if (state.activeTrend && state.activeTrend.id === "trend_chain_mail" && p.hand.length >= 3) {
+      p.hp -= 1;
+      log("✉️ 【トレンド：不幸の手紙拡散チェーン】手札3枚以上のためメンタルに1ダメージ！");
+    }
     var midnightEras = ["2ch", "ニコニコ", "例のアレ", "ソシャゲ", "AI・テック"];
     p.field.forEach(function(m) {
       m.isBuzz = false;
@@ -10853,6 +11269,19 @@ window.addEventListener("error", function(ev) {
 
   function triggerBossPassive(boss) {
     var cpu = state.p2;
+    if (boss.id === "scp_director") {
+      if (state.p1.field.length > 0) {
+        var p1Victim = state.p1.field[Math.floor(Math.random() * state.p1.field.length)];
+        p1Victim.freshness--;
+        if (p1Victim.freshness <= 0) state.p1.field.splice(state.p1.field.indexOf(p1Victim), 1);
+      }
+      var ulUnits = cpu.field.filter(function(m) { return m.era === "都市伝説"; });
+      if (ulUnits.length > 0) {
+        var ulBuff = ulUnits[Math.floor(Math.random() * ulUnits.length)];
+        ulBuff.atk += 1;
+        log("👁️‍🗨️ 【ボス特性】認識災害フィールド：プレイヤー盤面の鮮度-1＆「" + ulBuff.name + "」の攻撃力+1！");
+      }
+    }
     if (boss.id === "omega_ai") {
       var aiUnits = cpu.field.filter(function(m) { return m.era === "AI・テック"; });
       var p1MaxAtk = state.p1.field.reduce(function(mx, m) { return Math.max(mx, getEffectiveAtk(m)); }, 0);
