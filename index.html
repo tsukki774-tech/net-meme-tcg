@@ -11793,8 +11793,7 @@ window.addEventListener("error", function(ev) {
   _on("btn-battle-surrender", "click", function() {
     if (state.isStreakMode) {
       var curWins = (userData.streakRun && userData.streakRun.wins) ? userData.streakRun.wins : 0;
-      if (!confirm("⚠️ 100連勝サバイバルは一発勝負です！
-ここでギブアップすると現在の " + curWins + " 連勝は即リセットされます。本当にギブアップしますか？")) return;
+      if (!confirm("⚠️ 100連勝サバイバルは一発勝負です！\nここでギブアップすると現在の " + curWins + " 連勝は即リセットされます。本当にギブアップしますか？")) return;
       state.isStreakMode = false;
       userData.streakRun = null;
       saveUserData();
@@ -11831,15 +11830,11 @@ window.addEventListener("error", function(ev) {
           userData.collection[rewardCardId] = (userData.collection[rewardCardId] || 0) + 1;
           var rCard = ALL_CARDS.find(function(c) { return c.id === rewardCardId; });
           if (rCard) {
-            milestoneMsg = "
-
-🎁 【" + newWins + "連勝達成ボーナス】
-限定カード「" + rCard.icon + " " + rCard.name + "（" + rCard.rarity + "）」を獲得しました！";
+            milestoneMsg = "\n\n🎁 【" + newWins + "連勝達成ボーナス】\n限定カード「" + rCard.icon + " " + rCard.name + "（" + rCard.rarity + "）」を獲得しました！";
           }
         }
 
         if (newWins >= 100) {
-          // 100連勝完全制覇！
           if (!userData.unlockedTitles.includes("streak100")) {
             userData.unlockedTitles.push("streak100");
           }
@@ -11848,10 +11843,8 @@ window.addEventListener("error", function(ev) {
           saveUserData();
           setTimeout(function() {
             alert(
-              "🏆🎊 【祝・100連勝完全制覇！！】 🎊🏆
-" +
-              "100戦目の最終試練を突破し、完全制覇を達成しました！
-" +
+              "🏆🎊 【祝・100連勝完全制覇！！】 🎊🏆\n" +
+              "100戦目の最終試練を突破し、完全制覇を達成しました！\n" +
               "報酬：" + bpGain + " バズP ＋ 限定称号【インターネットの絶対神】獲得！" +
               milestoneMsg
             );
@@ -11866,14 +11859,10 @@ window.addEventListener("error", function(ev) {
 
         setTimeout(function() {
           var goNext = confirm(
-            "🔥 【" + newWins + "連勝達成！】（自己ベスト: " + userData.bestStreak + "連勝）
-" +
+            "🔥 【" + newWins + "連勝達成！】（自己ベスト: " + userData.bestStreak + "連勝）\n" +
             "勝利報酬：" + bpGain + " バズP / メンタル回復後HP：" + carriedHp + "/20" +
             milestoneMsg +
-            "
-
-▶「OK」でそのまま第 " + (newWins + 1) + " 戦目へ進む
-▶「キャンセル」で中断セーブしてホームへ戻る"
+            "\n\n▶「OK」でそのまま第 " + (newWins + 1) + " 戦目へ進む\n▶「キャンセル」で中断セーブしてホームへ戻る"
           );
           if (goNext) {
             launchStreakBattle(userData.streakRun);
@@ -11894,12 +11883,9 @@ window.addEventListener("error", function(ev) {
         saveUserData();
         setTimeout(function() {
           alert(
-            "💀 【100連勝サバイバル敗退…】
-" +
-            "一発勝負の掟により連勝記録がリセットされました。
-" +
-            "今回の記録：" + finalWins + " 連勝（自己ベスト：" + (userData.bestStreak || 0) + " 連勝）
-" +
+            "💀 【100連勝サバイバル敗退…】\n" +
+            "一発勝負の掟により連勝記録がリセットされました。\n" +
+            "今回の記録：" + finalWins + " 連勝（自己ベスト：" + (userData.bestStreak || 0) + " 連勝）\n" +
             "参加賞として 100 バズP を獲得しました。"
           );
           showScreen("home-screen");
