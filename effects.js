@@ -30,7 +30,8 @@ window.CardEffects = {
       "n_captcha_traffic", "n_ai_hands_6fingers", "n_chatgpt_sorry", "n_token_limit",
       "ur_scp_173_statue", "ur_backrooms_noclip", "sr_kuchisake_onna", "sr_scp_096_shyguy",
       "sr_amnesia_agent", "sr_kunekune", "r_red_room_popup", "r_cursed_doll",
-      "r_sleep_paralysis", "r_ufo_abduction", "n_two_am_knock", "n_red_mantle"
+      "r_sleep_paralysis", "r_ufo_abduction", "n_two_am_knock", "n_red_mantle",
+      "streak_30_debater", "streak_50_gatekeeper"
     ];
     if (oppAnyIds.indexOf(id) !== -1) {
       return [{ side: "opp", label: "効果を与える相手ミーム" }];
@@ -95,7 +96,8 @@ window.CardEffects = {
       "n_wooden_sword", "n_easter_egg", "n_respawn_point",
       "ur_stamina_stone", "r_oshi_kantotsu", "n_login_bonus",
       "ur_god_prompt", "r_vrchat_mute", "r_lora_finetune", "n_gpu_fan_max", "n_prompt_typo",
-      "r_doppelganger", "n_mirror_444", "n_ghost_photo"
+      "r_doppelganger", "n_mirror_444", "n_ghost_photo",
+      "streak_20_firewall"
     ];
     if (selfAnyIds.indexOf(id) !== -1) {
       return [{ side: "self", label: "効果を与える味方ミーム" }];
@@ -685,6 +687,45 @@ window.CardEffects = {
       }
       ctx.drawCard(who);
       ctx.log("👻 【合体降臨】令和の都市伝説・怪異の女王！相手全体鮮度-1＆メンタル4回復＆1枚ドロー＆即攻撃！");
+    }
+    // ================= 100連勝サバイバル限定カード 召喚時効果 =================
+    else if (card.id === "streak_10_scout") {
+      self.hp = Math.min(20, self.hp + 2);
+      ctx.drawCard(who);
+      ctx.log("🔦 【10連勝限定】深夜のネット巡回警備員！1枚ドロー＆メンタル2回復！");
+    } else if (card.id === "streak_30_debater") {
+      self.giga = Math.min(self.maxGiga, self.giga + 1);
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].atk = 0;
+        ctx.log("🗣️ 【30連勝限定】無敗のレスバ百戦錬磨！「" + opp.field[t0].name + "」の攻撃力を0にしギガ+1！");
+      } else {
+        ctx.log("🗣️ 【30連勝限定】無敗のレスバ百戦錬磨！ギガ+1！");
+      }
+    } else if (card.id === "streak_50_gatekeeper") {
+      self.hp = Math.min(20, self.hp + 3);
+      if (t0 !== -1 && opp.field[t0]) {
+        var gkDel = opp.field.splice(t0, 1)[0];
+        ctx.log("⛩️ 【50連勝限定】深淵ゲートキーパー！「" + gkDel.name + "」を消滅させ味方全体ATK+2＆メンタル3回復！");
+      } else {
+        ctx.log("⛩️ 【50連勝限定】深淵ゲートキーパー！味方全体ATK+2＆メンタル3回復！");
+      }
+      self.field.forEach(function(m) { m.atk += 2; });
+    } else if (card.id === "streak_80_emperor") {
+      card.shield = true;
+      card.canAttack = true;
+      for (var ei = opp.field.length - 1; ei >= 0; ei--) {
+        opp.field[ei].shield = false;
+        opp.field[ei].hp -= 5;
+        if (opp.field[ei].hp <= 0) opp.field.splice(ei, 1);
+      }
+      ctx.log("👑 【80連勝限定・GOD降臨】電脳帝国の覇王！相手全体の無敵バリアを剥がして5ダメージ＋自身に無敵バリア＆即攻撃！");
+    } else if (card.id === "streak_100_absolute") {
+      card.shield = true;
+      card.canAttack = true;
+      opp.field = [];
+      opp.traps = [];
+      opp.hp -= 5;
+      ctx.log("🌌 【100連勝制覇・GOD降臨】インターネットの絶対神！相手盤面＆伏せ構文を全消滅＋本体5ダメ＋無敵バリア＆即攻撃！");
     } else if (card.id === "r_vrchat_mute") {
       if (t0 !== -1 && self.field[t0]) {
         self.field[t0].shield = true;
@@ -1548,6 +1589,43 @@ window.CardEffects = {
         self.field[t0].atk += 1;
         ctx.log("📷 心霊写真の白い手！「" + self.field[t0].name + "」のHP+3＆攻撃力+1！");
       }
+    }
+    // ================= 100連勝サバイバル限定カード スペル効果 =================
+    else if (card.id === "streak_20_firewall") {
+      self.hp = Math.min(20, self.hp + 3);
+      if (t0 !== -1 && self.field[t0]) {
+        self.field[t0].shield = true;
+      }
+      ctx.drawCard(who);
+      ctx.log("🛡️ 【20連勝限定】鉄壁のメンタルシールド！味方に無敵バリア付与＆メンタル3回復＆1枚ドロー！");
+    } else if (card.id === "streak_40_reload") {
+      while (self.hand.length > 0) self.deck.push(self.hand.pop());
+      self.deck.sort(function() { return Math.random() - 0.5; });
+      for (var r4 = 0; r4 < 4; r4++) ctx.drawCard(who);
+      self.hp = Math.min(20, self.hp + 2);
+      ctx.log("🔄 【40連勝限定】神速F5リロード戦術！手札を全て山札に戻して4枚ドロー＆メンタル2回復！");
+    } else if (card.id === "streak_60_counter") {
+      // Trap handled in game.js
+    } else if (card.id === "streak_70_miracle") {
+      for (var m7 = opp.field.length - 1; m7 >= 0; m7--) {
+        if (opp.field[m7].shield) {
+          opp.field[m7].shield = false;
+        } else {
+          opp.field[m7].hp -= 4;
+          if (opp.field[m7].hp <= 0) opp.field.splice(m7, 1);
+        }
+      }
+      self.hp = Math.min(20, self.hp + 5);
+      ctx.drawCard(who); ctx.drawCard(who);
+      ctx.log("☄️ 【70連勝限定】起死回生の逆転バズ砲！相手全体に4ダメージ＆メンタル5回復＆2枚ドロー！");
+    } else if (card.id === "streak_90_chronos") {
+      for (var c9 = 0; c9 < 2; c9++) {
+        if (opp.hand.length > 0) opp.hand.splice(Math.floor(Math.random() * opp.hand.length), 1);
+        if (opp.field.length > 0) opp.field.splice(Math.floor(Math.random() * opp.field.length), 1);
+      }
+      self.hp = Math.min(20, self.hp + 6);
+      self.giga = self.maxGiga;
+      ctx.log("⏳ 【90連勝限定・GOD構文】時空歪曲のネットクロノス！相手手札2枚＆ミーム2体消滅＋メンタル6回復＆ギガ全回復！");
     }
 
     ctx.cleanupDeadMemes();

@@ -107,6 +107,7 @@ window.addEventListener("error", function(ev) {
     { id: "enjo",     name: "【炎上常連】",           price: 30000,   style: "title-style-red",     desc: "高火力・ハイリスクを愛する危険人物" },
     { id: "haijin",   name: "【廃人】",               price: 50000,   style: "title-style-rainbow", desc: "寝食を忘れてレスバに身を捧げた猛者" },
     { id: "creator",  name: "【ネットの創造神】",     price: 1000000, style: "title-style-god",     desc: "100万BPを極めし真の創造神の称号" },
+    { id: "streak100", name: "【インターネットの絶対神】", price: 0,   style: "title-style-god",     desc: "100連勝サバイバル完全制覇の証（非売品）", secret: true },
     { id: "admin",    name: "【ADMIN】",              price: 0,       style: "title-style-admin",   desc: "運営・開発者権限を持つ者だけのシークレット称号", secret: true }
   ];
 
@@ -563,6 +564,8 @@ window.addEventListener("error", function(ev) {
         if (typeof parsed.equippedTitle !== "string") parsed.equippedTitle = "";
         if (!Array.isArray(parsed.unlockedTitles)) parsed.unlockedTitles = [];
         if (!Array.isArray(parsed.holoCards)) parsed.holoCards = [];
+        if (typeof parsed.bestStreak !== "number") parsed.bestStreak = 0;
+        if (!parsed.streakRun || typeof parsed.streakRun !== "object") parsed.streakRun = null;
         return parsed;
       } catch (e) {}
     }
@@ -574,6 +577,8 @@ window.addEventListener("error", function(ev) {
       unlockedPlaymats: ["default"],
       equippedTitle: "",
       unlockedTitles: [],
+      bestStreak: 0,
+      streakRun: null,
       holoCards: [],
       points: 1500,
       collection: { mona: 3, giko: 3, yaruo: 3, numai: 3, kusa: 3, neko: 3, chiikawa: 3, ronpa: 2, ojisan: 2, kmr: 3, mur: 3, tono: 2, kirinuki: 3, zombie: 3, kagiaka: 2 },
@@ -764,7 +769,7 @@ window.addEventListener("error", function(ev) {
     }
 
     document.getElementById("detail-desc").innerText = card.desc || "効果なし";
-    document.getElementById("detail-pack").innerText = card.isAdminOnly ? "収録: 👑 管理者専用（非売品）" : ("収録: 第" + (card.pack || 1) + "弾パック");
+    document.getElementById("detail-pack").innerText = card.isAdminOnly ? "収録: 👑 管理者専用（非売品）" : (card.isStreakReward ? ("収録: 🔥 100連勝サバイバル報酬（" + (card.streakReq || 10) + "連勝達成）") : ("収録: 第" + (card.pack || 1) + "弾パック"));
     document.getElementById("detail-owned").innerText = "所持数: " + (userData.collection[card.id] || 0) + "枚";
 
     modal.style.display = "flex";
@@ -980,7 +985,7 @@ window.addEventListener("error", function(ev) {
   });
 
   _on("admin-unlock-all", "click", function() {
-    var normalCards = ALL_CARDS.filter(function(c) { return !c.isAdminOnly; });
+    var normalCards = ALL_CARDS.filter(function(c) { return !c.isAdminOnly && !c.isStreakReward; });
     normalCards.forEach(function(c) {
       userData.collection[c.id] = 3;
     });
@@ -3149,6 +3154,7 @@ window.addEventListener("error", function(ev) {
     container.innerHTML = "";
     Object.keys(CPU_BOSSES).forEach(function(key) {
       var boss = CPU_BOSSES[key];
+      if (boss.isStreakOnly) return;
       var btn = document.createElement("button");
       btn.className = "boss-item-btn" + (key === "god_admin" ? " boss-god" : (key === "yaju_alliance" ? " boss-hard" : ""));
       btn.innerHTML =
@@ -3173,6 +3179,7 @@ window.addEventListener("error", function(ev) {
     var p1Deck = getSelectedDeckCards();
     if (!p1Deck) return;
     state.mode = "cpu";
+    state.isStreakMode = false;
     state.currentBoss = boss;
 
     var cpuCards = [];
@@ -3186,7 +3193,7 @@ window.addEventListener("error", function(ev) {
         .sort(function() { return Math.random() - 0.5; });
     } else {
       var pool = [];
-      ALL_CARDS.filter(function(c) { return c.rarity !== "GOD" && !c.isAdminOnly; }).forEach(function(c) { pool.push(c.id, c.id); });
+      ALL_CARDS.filter(function(c) { return c.rarity !== "GOD" && !c.isAdminOnly && !c.isStreakReward; }).forEach(function(c) { pool.push(c.id, c.id); });
       pool.sort(function() { return Math.random() - 0.5; });
       cpuCards = pool.slice(0, DECK_SIZE).map(function(id) {
         return JSON.parse(JSON.stringify(ALL_CARDS.find(function(c) { return c.id === id; })));
@@ -3205,14 +3212,14 @@ window.addEventListener("error", function(ev) {
 
   _on("btn-mode-local", "click", function() {
     var p1Deck = getSelectedDeckCards(); if (!p1Deck) return;
-    state.mode = "local"; state.currentBoss = null;
+    state.mode = "local"; state.isStreakMode = false; state.currentBoss = null;
     var p2Cards = RENTAL_DECKS.rental_yaju.ids.map(function(id) { return JSON.parse(JSON.stringify(ALL_CARDS.find(function(c) { return c.id === id; }))); }).sort(function() { return Math.random() - 0.5; });
     startMatch(p1Deck, { label: "プレイヤー2デッキ", cards: p2Cards }, "プレイヤー2");
   });
 
   _on("btn-mode-online", "click", function() {
     var myDeck = getSelectedDeckCards(); if (!myDeck) return;
-    state.mode = "online"; state.currentBoss = null; p1OnlineDeck = myDeck;
+    state.mode = "online"; state.isStreakMode = false; state.currentBoss = null; p1OnlineDeck = myDeck;
     document.getElementById("step-mode").style.display = "none";
     document.getElementById("step-online").style.display = "block";
     document.getElementById("random-matching-box").style.display = "none";
@@ -4234,7 +4241,7 @@ window.addEventListener("error", function(ev) {
   initFriendSystem();
   renderPlaymatSelectors();
 
-  function startMatch(p1Deck, p2Deck, p2Name, p2StartHp, bossQuote) {
+  function startMatch(p1Deck, p2Deck, p2Name, p2StartHp, bossQuote, p1StartHp) {
     addMissionStat("battles", 1);
     var myName = userData.playerName || DEFAULT_PLAYER_NAME;
     state.turn = 1; state.activeSide = "p1";
@@ -4250,19 +4257,22 @@ window.addEventListener("error", function(ev) {
         whale_ranker: "enjo",
         omega_ai: "chaos",
         scp_director: "chaos",
+        streak_overlord: "god",
         god_admin: "god"
       };
       p2Playmat = bossMats[state.currentBoss.id] || "chaos";
     }
     var p1TitleId = (p1Deck && p1Deck.titleId !== undefined) ? p1Deck.titleId : (userData.equippedTitle || "");
     var p2TitleId = (p2Deck && p2Deck.titleId !== undefined) ? p2Deck.titleId : "";
-    if (state.mode === "cpu" && state.currentBoss && state.currentBoss.id === "god_admin") {
-      p2TitleId = "admin";
+    if (state.mode === "cpu" && state.currentBoss) {
+      if (state.currentBoss.id === "god_admin") p2TitleId = "admin";
+      if (state.currentBoss.id === "streak_overlord") p2TitleId = "streak100";
     }
     state.activeTrend = null;
     state.pendingEffectTarget = null;
     state.selectedAttackerIndex = null;
-    state.p1 = { name: myName, label: p1Deck.label, playmat: p1Playmat, titleId: p1TitleId, hp: 20, maxGiga: 1, giga: 1, deck: p1Deck.cards, hand: [], field: [], traps: [] };
+    var initP1Hp = (typeof p1StartHp === "number" && p1StartHp > 0) ? Math.min(20, p1StartHp) : 20;
+    state.p1 = { name: myName, label: p1Deck.label, playmat: p1Playmat, titleId: p1TitleId, hp: initP1Hp, maxGiga: 1, giga: 1, deck: p1Deck.cards, hand: [], field: [], traps: [] };
     state.p2 = { name: p2Name, label: p2Deck.label, playmat: p2Playmat, titleId: p2TitleId, hp: p2StartHp || 20, maxGiga: 1, giga: 1, deck: p2Deck.cards, hand: [], field: [], traps: [] };
     showScreen("game-screen"); document.getElementById("log").innerHTML = "";
     for (var i = 0; i < 4; i++) { drawCard("p1"); drawCard("p2"); }
@@ -4748,6 +4758,12 @@ window.addEventListener("error", function(ev) {
         }
         actor.hp -= 2;
         log("📞 【伏せ構文発動】「メリーさんの電話」！直接攻撃を無効化し攻撃ミーム消滅＋本体に2ダメージ！");
+      } else if (eventType === "summon" && trap.id === "streak_60_counter" && payload && payload.card) {
+        fired = true;
+        var s60Idx = actor.field.indexOf(payload.card);
+        if (s60Idx !== -1) actor.field.splice(s60Idx, 1);
+        actor.hp -= 3;
+        log("⚡ 【伏せ構文発動】「完全論破カウンター構文」！召喚された「" + payload.card.name + "」を即消滅＋本体に3ダメージ！");
       } else if (eventType === "summon" && trap.id === "trap_cognitohazard" && payload && payload.card) {
         fired = true;
         payload.card.freshness = 1;
@@ -5158,6 +5174,14 @@ window.addEventListener("error", function(ev) {
 
   function triggerBossPassive(boss) {
     var cpu = state.p2;
+    if (boss.id === "streak_overlord") {
+      cpu.hp = Math.min(35, cpu.hp + 1);
+      if (cpu.field.length > 0) {
+        var ovBuff = cpu.field[Math.floor(Math.random() * cpu.field.length)];
+        ovBuff.atk += 2;
+        log("🌌 【最終試練】絶対領域：絶対支配者のHP+1＆「" + ovBuff.name + "」の攻撃力+2！");
+      }
+    }
     if (boss.id === "scp_director") {
       if (state.p1.field.length > 0) {
         var p1Victim = state.p1.field[Math.floor(Math.random() * state.p1.field.length)];
@@ -5346,9 +5370,285 @@ window.addEventListener("error", function(ev) {
     render();
   }
 
+  // ================= 100連勝サバイバル（完全一発勝負）システム =================
+  var STREAK_REWARD_MAP = {
+    10: "streak_10_scout",
+    20: "streak_20_firewall",
+    30: "streak_30_debater",
+    40: "streak_40_reload",
+    50: "streak_50_gatekeeper",
+    60: "streak_60_counter",
+    70: "streak_70_miracle",
+    80: "streak_80_emperor",
+    90: "streak_90_chronos",
+    100: "streak_100_absolute"
+  };
+
+  function getStreakOpponentForBattle(battleNo) {
+    // 100戦目：専用裏ラスボス
+    if (battleNo === 100 && CPU_BOSSES.streak_overlord) {
+      return { boss: CPU_BOSSES.streak_overlord, name: CPU_BOSSES.streak_overlord.name, hp: CPU_BOSSES.streak_overlord.startHp, quote: CPU_BOSSES.streak_overlord.introQuote, deckIds: CPU_BOSSES.streak_overlord.ids, label: CPU_BOSSES.streak_overlord.deckLabel };
+    }
+    // 10戦ごとの門番ボス（10, 20, 30, 40, 50, 60, 70, 80, 90戦目）
+    var gateBossKeys = ["normal_netizen", "niconico_elder", "enjo_streamer", "rta_master", "yaju_alliance", "whale_ranker", "omega_ai", "scp_director", "god_admin"];
+    if (battleNo % 10 === 0) {
+      var gIdx = Math.min(gateBossKeys.length - 1, Math.floor(battleNo / 10) - 1);
+      var gBoss = CPU_BOSSES[gateBossKeys[gIdx]] || CPU_BOSSES.god_admin;
+      var gateName = "【" + battleNo + "戦目・門番】" + gBoss.name;
+      return { boss: gBoss, name: gateName, hp: gBoss.startHp, quote: gBoss.introQuote, deckIds: gBoss.ids, label: gBoss.deckLabel };
+    }
+    // 通常戦（1〜99戦目の非10倍数）：進行度に応じてデッキ難易度上昇
+    var rentalKeys = Object.keys(RENTAL_DECKS);
+    if (battleNo < 30) {
+      var rk1 = rentalKeys[(battleNo - 1) % rentalKeys.length];
+      var rd1 = RENTAL_DECKS[rk1];
+      return { boss: null, name: "【" + battleNo + "戦目】ネット挑戦者 #" + battleNo, hp: 20, quote: null, deckIds: rd1.ids, label: rd1.label };
+    } else if (battleNo < 70) {
+      var rk2 = rentalKeys[(battleNo * 3) % rentalKeys.length];
+      var rd2 = RENTAL_DECKS[rk2];
+      return { boss: null, name: "【" + battleNo + "戦目】猛者レスバ民 #" + battleNo, hp: 22, quote: "「" + (battleNo - 1) + "連勝中か…ここで止めてやる！」", deckIds: rd2.ids, label: rd2.label };
+    } else {
+      var hardBossKeys = ["yaju_alliance", "rta_master", "whale_ranker", "omega_ai", "scp_director", "god_admin"];
+      var hb = CPU_BOSSES[hardBossKeys[battleNo % hardBossKeys.length]];
+      return { boss: hb, name: "【" + battleNo + "戦目・強豪】" + hb.name, hp: Math.min(30, hb.startHp), quote: hb.introQuote, deckIds: hb.ids, label: hb.deckLabel };
+    }
+  }
+
+  function renderStreakModal() {
+    var bestEl = document.getElementById("streak-best-val");
+    if (bestEl) bestEl.innerText = (userData.bestStreak || 0) + " 連勝";
+    var resumeBox = document.getElementById("streak-resume-box");
+    var startBtn = document.getElementById("btn-streak-start-new");
+    if (userData.streakRun && userData.streakRun.wins > 0 && userData.streakRun.wins < 100) {
+      if (resumeBox) {
+        resumeBox.style.display = "block";
+        document.getElementById("streak-resume-info").innerText =
+          "現在 " + userData.streakRun.wins + " 連勝中（次：第 " + (userData.streakRun.wins + 1) + " 戦目 / 残りメンタルHP: " + userData.streakRun.hp + "/20）";
+      }
+      if (startBtn) startBtn.innerText = "🔄 最初から挑戦する（現在の連勝はリセット）";
+    } else {
+      if (resumeBox) resumeBox.style.display = "none";
+      if (startBtn) startBtn.innerText = "🔥 1戦目から挑戦開始！（一発勝負）";
+    }
+
+    var grid = document.getElementById("streak-milestones-grid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    Object.keys(STREAK_REWARD_MAP).forEach(function(k) {
+      var req = parseInt(k, 10);
+      var cid = STREAK_REWARD_MAP[req];
+      var card = ALL_CARDS.find(function(c) { return c.id === cid; });
+      if (!card) return;
+      var owned = (userData.collection[cid] || 0) > 0;
+      var item = document.createElement("div");
+      item.style.cssText = "background:" + (owned ? "rgba(0,255,136,0.12)" : "rgba(15,23,42,0.85)") + "; border:1px solid " + (owned ? "#00ff88" : "#334155") + "; border-radius:8px; padding:7px 9px; display:flex; align-items:center; justify-content:space-between; gap:8px; cursor:pointer;";
+      item.innerHTML =
+        '<div style="display:flex; align-items:center; gap:8px; min-width:0;">' +
+          '<span style="font-size:1.3rem;">' + card.icon + '</span>' +
+          '<div style="min-width:0;">' +
+            '<div style="font-size:0.75rem; color:#ffd32a; font-weight:bold;">🏆 ' + req + '連勝報酬 [' + card.rarity + ']</div>' +
+            '<div style="font-size:0.82rem; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + card.name + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<span style="font-size:0.74rem; font-weight:bold; padding:2px 7px; border-radius:999px; white-space:nowrap; background:' + (owned ? "#00ff88; color:#000;" : "#1e293b; color:#94a3b8;") + '">' +
+          (owned ? "✅ 獲得済" : "🔒 未獲得") +
+        '</span>';
+      item.addEventListener("click", function() {
+        if (typeof openCardDetailModal === "function") openCardDetailModal(card);
+      });
+      grid.appendChild(item);
+    });
+  }
+
+  function launchStreakBattle(runData) {
+    var battleNo = runData.wins + 1;
+    var deckCards = runData.deckIds
+      .map(function(id) {
+        var found = ALL_CARDS.find(function(c) { return c.id === id; });
+        return found ? JSON.parse(JSON.stringify(found)) : null;
+      })
+      .filter(Boolean)
+      .sort(function() { return Math.random() - 0.5; });
+    if (deckCards.length < DECK_SIZE) {
+      alert("デッキ枚数が不足しているため連勝を続行できません。");
+      return;
+    }
+    var oppSpec = getStreakOpponentForBattle(battleNo);
+    var cpuCards = oppSpec.deckIds
+      .map(function(id) {
+        var found = ALL_CARDS.find(function(c) { return c.id === id; });
+        return found ? JSON.parse(JSON.stringify(found)) : null;
+      })
+      .filter(Boolean)
+      .sort(function() { return Math.random() - 0.5; });
+
+    state.mode = "cpu";
+    state.isStreakMode = true;
+    state.currentBoss = oppSpec.boss || null;
+    var modal = document.getElementById("streak-survival-modal");
+    if (modal) modal.style.display = "none";
+
+    startMatch(
+      { label: runData.deckLabel, cards: deckCards, playmat: runData.playmat || userData.playmat || "default", titleId: userData.equippedTitle || "" },
+      { label: oppSpec.label, cards: cpuCards },
+      oppSpec.name,
+      oppSpec.hp,
+      oppSpec.quote,
+      runData.hp
+    );
+  }
+
+  _on("btn-mode-streak", "click", function() {
+    renderStreakModal();
+    var modal = document.getElementById("streak-survival-modal");
+    if (modal) modal.style.display = "flex";
+  });
+
+  _on("btn-close-streak-modal", "click", function() {
+    var modal = document.getElementById("streak-survival-modal");
+    if (modal) modal.style.display = "none";
+  });
+
+  _on("btn-streak-resume", "click", function() {
+    if (!userData.streakRun || userData.streakRun.wins <= 0) return;
+    launchStreakBattle(userData.streakRun);
+  });
+
+  _on("btn-streak-start-new", "click", function() {
+    if (userData.streakRun && userData.streakRun.wins > 0) {
+      if (!confirm("現在 " + userData.streakRun.wins + " 連勝中の中断データがあります。リセットして1戦目からやり直しますか？")) return;
+    }
+    var sel = getSelectedDeckCards();
+    if (!sel) return;
+    var newRun = {
+      wins: 0,
+      hp: 20,
+      deckIds: sel.cards.map(function(c) { return c.id; }),
+      deckLabel: sel.label,
+      playmat: sel.playmat || userData.playmat || "default"
+    };
+    userData.streakRun = newRun;
+    saveUserData();
+    launchStreakBattle(newRun);
+  });
+
+  _on("btn-battle-surrender", "click", function() {
+    if (state.isStreakMode) {
+      var curWins = (userData.streakRun && userData.streakRun.wins) ? userData.streakRun.wins : 0;
+      if (!confirm("⚠️ 100連勝サバイバルは一発勝負です！
+ここでギブアップすると現在の " + curWins + " 連勝は即リセットされます。本当にギブアップしますか？")) return;
+      state.isStreakMode = false;
+      userData.streakRun = null;
+      saveUserData();
+      BattleSFX.lose();
+      alert("💀 ギブアップにより連勝記録がリセットされました（記録：" + curWins + "連勝）。");
+      showScreen("home-screen");
+    } else {
+      if (!confirm("対戦を降参してホーム画面に戻りますか？")) return;
+      state.isStreakMode = false;
+      showScreen("home-screen");
+    }
+  });
+
   function checkGameOver() {
     var didPlayerWin = (state.mode === "online" && state.myRole === "p2") ? (state.p1.hp <= 0) : (state.p2.hp <= 0);
     var didPlayerLose = (state.mode === "online" && state.myRole === "p2") ? (state.p2.hp <= 0) : (state.p1.hp <= 0);
+
+    // 100連勝サバイバル専用決着処理
+    if (state.isStreakMode && userData.streakRun) {
+      if (state.p2.hp <= 0) {
+        addMissionStat("wins", 1);
+        BattleSFX.win();
+        var newWins = (userData.streakRun.wins || 0) + 1;
+        var carriedHp = Math.min(20, Math.max(1, state.p1.hp) + 6);
+        var bpGain = 150 + newWins * 10;
+        userData.points += bpGain;
+        if (newWins > (userData.bestStreak || 0)) {
+          userData.bestStreak = newWins;
+        }
+
+        var milestoneMsg = "";
+        var rewardCardId = STREAK_REWARD_MAP[newWins];
+        if (rewardCardId) {
+          userData.collection[rewardCardId] = (userData.collection[rewardCardId] || 0) + 1;
+          var rCard = ALL_CARDS.find(function(c) { return c.id === rewardCardId; });
+          if (rCard) {
+            milestoneMsg = "
+
+🎁 【" + newWins + "連勝達成ボーナス】
+限定カード「" + rCard.icon + " " + rCard.name + "（" + rCard.rarity + "）」を獲得しました！";
+          }
+        }
+
+        if (newWins >= 100) {
+          // 100連勝完全制覇！
+          if (!userData.unlockedTitles.includes("streak100")) {
+            userData.unlockedTitles.push("streak100");
+          }
+          userData.streakRun = null;
+          state.isStreakMode = false;
+          saveUserData();
+          setTimeout(function() {
+            alert(
+              "🏆🎊 【祝・100連勝完全制覇！！】 🎊🏆
+" +
+              "100戦目の最終試練を突破し、完全制覇を達成しました！
+" +
+              "報酬：" + bpGain + " バズP ＋ 限定称号【インターネットの絶対神】獲得！" +
+              milestoneMsg
+            );
+            showScreen("home-screen");
+          }, 220);
+          return true;
+        }
+
+        userData.streakRun.wins = newWins;
+        userData.streakRun.hp = carriedHp;
+        saveUserData();
+
+        setTimeout(function() {
+          var goNext = confirm(
+            "🔥 【" + newWins + "連勝達成！】（自己ベスト: " + userData.bestStreak + "連勝）
+" +
+            "勝利報酬：" + bpGain + " バズP / メンタル回復後HP：" + carriedHp + "/20" +
+            milestoneMsg +
+            "
+
+▶「OK」でそのまま第 " + (newWins + 1) + " 戦目へ進む
+▶「キャンセル」で中断セーブしてホームへ戻る"
+          );
+          if (goNext) {
+            launchStreakBattle(userData.streakRun);
+          } else {
+            state.isStreakMode = false;
+            showScreen("home-screen");
+          }
+        }, 220);
+        return true;
+      }
+
+      if (state.p1.hp <= 0) {
+        BattleSFX.lose();
+        var finalWins = userData.streakRun.wins || 0;
+        userData.streakRun = null;
+        state.isStreakMode = false;
+        userData.points += 100;
+        saveUserData();
+        setTimeout(function() {
+          alert(
+            "💀 【100連勝サバイバル敗退…】
+" +
+            "一発勝負の掟により連勝記録がリセットされました。
+" +
+            "今回の記録：" + finalWins + " 連勝（自己ベスト：" + (userData.bestStreak || 0) + " 連勝）
+" +
+            "参加賞として 100 バズP を獲得しました。"
+          );
+          showScreen("home-screen");
+        }, 220);
+        return true;
+      }
+    }
 
     if (state.p2.hp <= 0) {
       if (didPlayerWin) { addMissionStat("wins", 1); BattleSFX.win(); } else { BattleSFX.lose(); }

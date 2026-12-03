@@ -390,7 +390,19 @@ const ALL_CARDS = [
   { id: "n_shadow_person", pack: 7, name: "視界の端に映る黒い人影", type: "meme", era: "都市伝説", rarity: "N", cost: 1, atk: 1, hp: 3, freshness: 3, icon: "🖤", desc: "召喚時：自分のメンタルを2回復する。" },
   { id: "n_static_tv", pack: 7, name: "砂嵐の深夜テレビ画面", type: "meme", era: "都市伝説", rarity: "N", cost: 2, atk: 2, hp: 3, freshness: 3, icon: "📺", desc: "召喚時：1枚ドローする安定の怪談ユニット。" },
   { id: "n_red_mantle", pack: 7, name: "赤マント青マントの選択", type: "spell", era: "都市伝説", rarity: "N", cost: 1, icon: "🧣", desc: "相手ミーム1体に2ダメージを与える。" },
-  { id: "n_ghost_photo", pack: 7, name: "心霊写真の白い手（肩に誰かいる）", type: "spell", era: "都市伝説", rarity: "N", cost: 1, icon: "📷", desc: "味方ミーム1体のHP+3＆攻撃力+1。" }
+  { id: "n_ghost_photo", pack: 7, name: "心霊写真の白い手（肩に誰かいる）", type: "spell", era: "都市伝説", rarity: "N", cost: 1, icon: "📷", desc: "味方ミーム1体のHP+3＆攻撃力+1。" },
+
+  // ================= 100連勝サバイバル限定報酬カード（pack: 0 / 非売品・10連勝ごと獲得） =================
+  { id: "streak_10_scout", pack: 0, isStreakReward: true, streakReq: 10, name: "【連勝10】深夜のネット巡回警備員", type: "meme", era: "現代SNS", rarity: "R", cost: 2, atk: 3, hp: 3, freshness: 4, icon: "🔦", desc: "【10連勝限定】召喚時：山札から1枚ドローし、自分のメンタルを2回復する。" },
+  { id: "streak_20_firewall", pack: 0, isStreakReward: true, streakReq: 20, name: "【連勝20】鉄壁のメンタルシールド", type: "spell", era: "現代SNS", rarity: "R", cost: 1, icon: "🛡️", desc: "【20連勝限定】味方ミーム1体に無敵バリアを付与し、自分のメンタルを3回復＆1枚ドロー！" },
+  { id: "streak_30_debater", pack: 0, isStreakReward: true, streakReq: 30, name: "【連勝30】無敗のレスバ百戦錬磨", type: "meme", era: "現代SNS", rarity: "SR", cost: 3, atk: 4, hp: 4, freshness: 4, icon: "🗣️", desc: "【30連勝限定】召喚時：相手ミーム1体の攻撃力を0にし、自分のギガを+1回復する！" },
+  { id: "streak_40_reload", pack: 0, isStreakReward: true, streakReq: 40, name: "【連勝40】神速F5リロード戦術", type: "spell", era: "現代SNS", rarity: "SR", cost: 2, icon: "🔄", desc: "【40連勝限定】自分の手札を全て山札に戻してシャッフルし、4枚ドロー＋メンタル2回復！" },
+  { id: "streak_50_gatekeeper", pack: 0, isStreakReward: true, streakReq: 50, name: "【連勝50】50連勝の深淵ゲートキーパー", type: "meme", era: "カオス", rarity: "UR", cost: 5, atk: 6, hp: 6, freshness: 5, icon: "⛩️", desc: "【50連勝限定】召喚時：相手場のミーム1体を消滅させ、味方全体の攻撃力+2＆メンタル3回復！" },
+  { id: "streak_60_counter", pack: 0, isStreakReward: true, streakReq: 60, name: "【連勝60】完全論破カウンター構文", type: "trap", era: "現代SNS", rarity: "UR", cost: 2, icon: "⚡", desc: "【60連勝限定・伏せ構文】相手がミームを召喚した時に自動発動！そのミームを消滅させ相手本体に3ダメージ！" },
+  { id: "streak_70_miracle", pack: 0, isStreakReward: true, streakReq: 70, name: "【連勝70】起死回生の逆転バズ砲", type: "spell", era: "現代SNS", rarity: "UR", cost: 4, icon: "☄️", desc: "【70連勝限定】相手場の全ミームに4ダメージを与え、自分のメンタルを5回復＆2枚ドロー！" },
+  { id: "streak_80_emperor", pack: 0, isStreakReward: true, streakReq: 80, name: "【連勝80】電脳帝国の覇王・オーバーロード", type: "meme", era: "AI・テック", rarity: "GOD", cost: 7, atk: 8, hp: 8, freshness: 5, icon: "👑", desc: "【80連勝限定・神降臨】召喚時：相手場の全ミームの無敵バリアを剥がして5ダメージ＋自身に無敵バリア＆即攻撃！" },
+  { id: "streak_90_chronos", pack: 0, isStreakReward: true, streakReq: 90, name: "【連勝90】時空歪曲のネットクロノス", type: "spell", era: "カオス", rarity: "GOD", cost: 6, icon: "⏳", desc: "【90連勝限定・神構文】相手の手札を2枚消滅＋相手場のミーム2体を消滅＋自分のメンタルを6回復＆ギガ全回復！" },
+  { id: "streak_100_absolute", pack: 0, isStreakReward: true, streakReq: 100, name: "【100連勝制覇】インターネットの絶対神", type: "meme", era: "運営", rarity: "GOD", cost: 8, atk: 12, hp: 12, freshness: 9, icon: "🌌", desc: "【100連勝完全制覇の証・神降臨】召喚時：相手盤面＆伏せ構文を全消滅＋相手本体に5ダメージ＋自身に無敵バリア＆即攻撃！" }
 
 ];
 
@@ -674,6 +686,29 @@ const CPU_BOSSES = {
       "sr_eight_feet_tall","sr_kuchisake_onna","sr_scp_096_shyguy","sr_amnesia_agent","sr_kunekune",
       "ur_scp_173_statue","ur_backrooms_noclip","ur_analog_horror_tape",
       "god_redacted_entity","god_redacted_entity","god_kisaragi_station"
+    ]
+  },
+  streak_overlord: {
+    id: "streak_overlord",
+    isStreakOnly: true,
+    name: "【100戦目・最終試練】インターネットの絶対支配者",
+    difficulty: "★★★★★ 極限",
+    reward: 3000,
+    startHp: 35,
+    introQuote: "「99連勝を突破したか…だがここが終着点だ。全ネットの総力を以て貴様を消去する！」",
+    winQuote: "「バカな…100連勝を達成するとは…お前こそが真のインターネットの絶対神だ…！」",
+    passiveDesc: "【最終試練】絶対領域：ターン開始時、自分のメンタル+1回復＆味方1体の攻撃力+2",
+    deckLabel: "100戦目専用・神話＆連勝限定オールスターデッキ",
+    ids: [
+      "streak_10_scout","streak_10_scout","streak_20_firewall","streak_20_firewall",
+      "streak_30_debater","streak_30_debater","streak_40_reload","streak_40_reload",
+      "streak_50_gatekeeper","streak_60_counter","streak_60_counter","streak_70_miracle",
+      "streak_80_emperor","streak_90_chronos","streak_100_absolute",
+      "god_redacted_entity","god_singularity","god_rta_runner","god_yaju_beast","god_saba_ochi",
+      "ur_scp_173_statue","ur_deepfake_master","ur_pro_gamer","ur_gacha_tenjo","ur_mukatsuku_cat",
+      "sr_eight_feet_tall","sr_hallucination","sr_ronpa_king","sr_hikakin_mania","sr_cancel_culture",
+      "r_kokkuri_san","r_jinmenken","r_ai_vtuber","r_dolphin_assistant","r_saba_kyouka",
+      "trap_cursed_url","trap_mary_phone","trend_midnight_stream","n_hanako_san","n_teke_teke"
     ]
   },
   god_admin: {
@@ -1007,7 +1042,7 @@ const FUSION_RECIPES = [
   }
 ];
 
-const APP_VERSION = "v3.8";
+const APP_VERSION = "v3.9";
 
 const UPDATE_LOGS = [
   {
