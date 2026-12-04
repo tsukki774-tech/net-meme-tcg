@@ -3119,7 +3119,7 @@
     <div id="step-mode" class="setup-box">
       <h3>対戦モードを選択</h3>
       <button id="btn-mode-cpu" class="menu-btn">🤖 CPU・ボスバトル（最大1000バズP）</button>
-      <button id="btn-mode-streak" class="menu-btn" style="background:linear-gradient(135deg, #450a0a 0%, #991b1b 50%, #d97706 100%); border-color:#fbbf24; color:#fff; box-shadow:0 0 14px rgba(251,191,36,0.4);">🔥 100連勝サバイバル（完全一発勝負・10連勝ごと限定カード）</button>
+      <button type="button" id="btn-mode-streak" onclick="if(window.openStreakModal)window.openStreakModal();" class="menu-btn" style="background:linear-gradient(135deg, #450a0a 0%, #991b1b 50%, #d97706 100%); border-color:#fbbf24; color:#fff; box-shadow:0 0 14px rgba(251,191,36,0.4); position:relative; z-index:20; pointer-events:auto; cursor:pointer;">🔥 100連勝サバイバル（完全一発勝負・10連勝ごと限定カード）</button>
       <button id="btn-mode-local" class="menu-btn">📱 1台の端末で2人対戦</button>
       <button id="btn-mode-online" class="menu-btn">🌐 オンライン対戦（ランダム / 友達）</button>
     </div>
@@ -3323,11 +3323,11 @@
   <!-- インライン統合スクリプト（キャッシュ完全回避・即時実行版） -->
   
   <!-- 100連勝サバイバル・モーダル（v3.9） -->
-  <div id="streak-survival-modal" style="display:none; position:fixed; inset:0; background:rgba(5,10,20,0.88); z-index:9500; align-items:center; justify-content:center; padding:12px;">
+  <div id="streak-survival-modal" class="overlay-screen" style="display:none; pointer-events:none; position:fixed; inset:0; background:rgba(5,10,20,0.88); z-index:9500; align-items:center; justify-content:center; padding:12px;">
     <div style="background:#0f172a; border:2px solid #fbbf24; border-radius:14px; max-width:520px; width:100%; max-height:88vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 0 30px rgba(251,191,36,0.35);">
       <div style="padding:12px 16px; background:linear-gradient(90deg, #450a0a, #78350f); display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #fbbf24;">
         <h3 style="margin:0; color:#fde047; font-size:1.05rem;">🔥 100連勝サバイバル（完全一発勝負）</h3>
-        <button type="button" id="btn-close-streak-modal" style="background:#1e293b; border:1px solid #94a3b8; color:#fff; border-radius:6px; padding:4px 10px; cursor:pointer;">✕ 閉じる</button>
+        <button type="button" id="btn-close-streak-modal" onclick="if(window.closeStreakModal)window.closeStreakModal();" style="background:#1e293b; border:1px solid #94a3b8; color:#fff; border-radius:6px; padding:4px 10px; cursor:pointer;">✕ 閉じる</button>
       </div>
       <div style="padding:14px; overflow-y:auto; display:flex; flex-direction:column; gap:10px;">
         <div style="background:#1e293b; border-radius:10px; padding:10px 12px; font-size:0.82rem; color:#e2e8f0; line-height:1.5;">
@@ -3342,10 +3342,10 @@
 
         <div id="streak-resume-box" style="display:none; background:rgba(0,210,255,0.12); border:1px solid #00d2ff; border-radius:10px; padding:10px;">
           <div id="streak-resume-info" style="font-size:0.84rem; color:#7dd3fc; font-weight:bold; margin-bottom:6px;"></div>
-          <button type="button" id="btn-streak-resume" class="primary-btn" style="width:100%; background:linear-gradient(90deg, #0284c7, #06b6d4);">▶️ 中断した連勝の続きから再開</button>
+          <button type="button" id="btn-streak-resume" onclick="if(window.resumeStreakRun)window.resumeStreakRun();" class="primary-btn" style="width:100%; background:linear-gradient(90deg, #0284c7, #06b6d4);">▶️ 中断した連勝の続きから再開</button>
         </div>
 
-        <button type="button" id="btn-streak-start-new" class="primary-btn" style="width:100%; font-size:1rem; padding:11px; background:linear-gradient(90deg, #b91c1c, #d97706); border:1px solid #fde047;">🔥 1戦目から挑戦開始！（一発勝負）</button>
+        <button type="button" id="btn-streak-start-new" onclick="if(window.startNewStreakRun)window.startNewStreakRun();" class="primary-btn" style="width:100%; font-size:1rem; padding:11px; background:linear-gradient(90deg, #b91c1c, #d97706); border:1px solid #fde047;">🔥 1戦目から挑戦開始！（一発勝負）</button>
 
         <div style="font-size:0.85rem; font-weight:bold; color:#fde047; margin-top:4px;">🎁 10連勝ごとの限定報酬カード一覧（タップで詳細）</div>
         <div id="streak-milestones-grid" style="display:flex; flex-direction:column; gap:6px;"></div>
@@ -11744,7 +11744,7 @@ window.addEventListener("error", function(ev) {
     state.isStreakMode = true;
     state.currentBoss = oppSpec.boss || null;
     var modal = document.getElementById("streak-survival-modal");
-    if (modal) modal.style.display = "none";
+    if (modal) { modal.style.display = "none"; modal.style.pointerEvents = "none"; }
 
     startMatch(
       { label: runData.deckLabel, cards: deckCards, playmat: runData.playmat || userData.playmat || "default", titleId: userData.equippedTitle || "" },
@@ -11756,23 +11756,29 @@ window.addEventListener("error", function(ev) {
     );
   }
 
-  _on("btn-mode-streak", "click", function() {
-    renderStreakModal();
+  window.openStreakModal = function() {
+    try { renderStreakModal(); } catch (e) { console.error("renderStreakModal error:", e); }
     var modal = document.getElementById("streak-survival-modal");
-    if (modal) modal.style.display = "flex";
-  });
+    if (modal) {
+      modal.style.display = "flex";
+      modal.style.pointerEvents = "auto";
+    }
+  };
 
-  _on("btn-close-streak-modal", "click", function() {
+  window.closeStreakModal = function() {
     var modal = document.getElementById("streak-survival-modal");
-    if (modal) modal.style.display = "none";
-  });
+    if (modal) {
+      modal.style.display = "none";
+      modal.style.pointerEvents = "none";
+    }
+  };
 
-  _on("btn-streak-resume", "click", function() {
+  window.resumeStreakRun = function() {
     if (!userData.streakRun || userData.streakRun.wins <= 0) return;
     launchStreakBattle(userData.streakRun);
-  });
+  };
 
-  _on("btn-streak-start-new", "click", function() {
+  window.startNewStreakRun = function() {
     if (userData.streakRun && userData.streakRun.wins > 0) {
       if (!confirm("現在 " + userData.streakRun.wins + " 連勝中の中断データがあります。リセットして1戦目からやり直しますか？")) return;
     }
@@ -11788,7 +11794,12 @@ window.addEventListener("error", function(ev) {
     userData.streakRun = newRun;
     saveUserData();
     launchStreakBattle(newRun);
-  });
+  };
+
+  _on("btn-mode-streak", "click", window.openStreakModal);
+  _on("btn-close-streak-modal", "click", window.closeStreakModal);
+  _on("btn-streak-resume", "click", window.resumeStreakRun);
+  _on("btn-streak-start-new", "click", window.startNewStreakRun);
 
   _on("btn-battle-surrender", "click", function() {
     if (state.isStreakMode) {
@@ -12350,7 +12361,7 @@ window.addEventListener("error", function(ev) {
       "pachinko-overlay", "god-summon-overlay", "news-modal", "name-edit-modal",
       "friend-modal", "friend-invite-modal",
       "card-detail-modal", "ur-reward-modal", "admin-modal", "pack-list-modal",
-      "fusion-guide-modal", "cutin-overlay", "pass-screen"
+      "fusion-guide-modal", "streak-survival-modal", "cutin-overlay", "pass-screen"
     ];
     try {
       updateHomeFriendAvatars();

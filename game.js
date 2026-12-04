@@ -5486,7 +5486,7 @@ window.addEventListener("error", function(ev) {
     state.isStreakMode = true;
     state.currentBoss = oppSpec.boss || null;
     var modal = document.getElementById("streak-survival-modal");
-    if (modal) modal.style.display = "none";
+    if (modal) { modal.style.display = "none"; modal.style.pointerEvents = "none"; }
 
     startMatch(
       { label: runData.deckLabel, cards: deckCards, playmat: runData.playmat || userData.playmat || "default", titleId: userData.equippedTitle || "" },
@@ -5498,23 +5498,29 @@ window.addEventListener("error", function(ev) {
     );
   }
 
-  _on("btn-mode-streak", "click", function() {
-    renderStreakModal();
+  window.openStreakModal = function() {
+    try { renderStreakModal(); } catch (e) { console.error("renderStreakModal error:", e); }
     var modal = document.getElementById("streak-survival-modal");
-    if (modal) modal.style.display = "flex";
-  });
+    if (modal) {
+      modal.style.display = "flex";
+      modal.style.pointerEvents = "auto";
+    }
+  };
 
-  _on("btn-close-streak-modal", "click", function() {
+  window.closeStreakModal = function() {
     var modal = document.getElementById("streak-survival-modal");
-    if (modal) modal.style.display = "none";
-  });
+    if (modal) {
+      modal.style.display = "none";
+      modal.style.pointerEvents = "none";
+    }
+  };
 
-  _on("btn-streak-resume", "click", function() {
+  window.resumeStreakRun = function() {
     if (!userData.streakRun || userData.streakRun.wins <= 0) return;
     launchStreakBattle(userData.streakRun);
-  });
+  };
 
-  _on("btn-streak-start-new", "click", function() {
+  window.startNewStreakRun = function() {
     if (userData.streakRun && userData.streakRun.wins > 0) {
       if (!confirm("現在 " + userData.streakRun.wins + " 連勝中の中断データがあります。リセットして1戦目からやり直しますか？")) return;
     }
@@ -5530,7 +5536,12 @@ window.addEventListener("error", function(ev) {
     userData.streakRun = newRun;
     saveUserData();
     launchStreakBattle(newRun);
-  });
+  };
+
+  _on("btn-mode-streak", "click", window.openStreakModal);
+  _on("btn-close-streak-modal", "click", window.closeStreakModal);
+  _on("btn-streak-resume", "click", window.resumeStreakRun);
+  _on("btn-streak-start-new", "click", window.startNewStreakRun);
 
   _on("btn-battle-surrender", "click", function() {
     if (state.isStreakMode) {
@@ -6092,7 +6103,7 @@ window.addEventListener("error", function(ev) {
       "pachinko-overlay", "god-summon-overlay", "news-modal", "name-edit-modal",
       "friend-modal", "friend-invite-modal",
       "card-detail-modal", "ur-reward-modal", "admin-modal", "pack-list-modal",
-      "fusion-guide-modal", "cutin-overlay", "pass-screen"
+      "fusion-guide-modal", "streak-survival-modal", "cutin-overlay", "pass-screen"
     ];
     try {
       updateHomeFriendAvatars();
