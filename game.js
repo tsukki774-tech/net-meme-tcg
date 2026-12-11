@@ -753,7 +753,8 @@ window.addEventListener("error", function(ev) {
     document.getElementById("detail-title").innerText = card.name;
 
     var artEl = document.getElementById("detail-art");
-    artEl.innerHTML = card.img ? '<img src="' + card.img + '" alt="' + card.name + '">' : (card.icon || "🌐");
+    var detailArtSrc = card.img || (typeof window.getCardMemeArt === "function" ? window.getCardMemeArt(card) : "");
+    artEl.innerHTML = detailArtSrc ? '<img src="' + detailArtSrc + '" alt="' + card.name + '">' : (card.icon || "🌐");
 
     var statsEl = document.getElementById("detail-stats");
     if (card.type === "meme") {
@@ -5995,7 +5996,8 @@ window.addEventListener("error", function(ev) {
     var displayAtk = (card.type === "meme") ? getEffectiveAtk(card) : 0;
     var buzzBadge = flags.fusionReady ? '<div class="fusion-badge">🧬合体可能！</div>' : (card.isBuzz ? '<div class="buzz-badge">🔥バズ中(+1)</div>' : "");
     var shieldBadge = card.shield ? '<div class="shield-badge">🛡️無敵</div>' : "";
-    var artHtml = card.img ? '<img src="' + card.img + '" alt="' + card.name + '">' : card.icon;
+    var artSrc = card.img || (typeof window.getCardMemeArt === "function" ? window.getCardMemeArt(card) : "");
+    var artHtml = artSrc ? '<img src="' + artSrc + '" alt="' + card.name + '">' : card.icon;
     var statsHtml = card.type === "meme"
       ? '<div class="card-stats"><span>⚔️' + displayAtk + '</span><span>⏳鮮度:' + card.freshness + '</span><span>❤️' + card.hp + '</span></div>'
       : (card.type === "trend"
