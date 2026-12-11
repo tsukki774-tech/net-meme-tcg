@@ -5036,6 +5036,7 @@ window.addEventListener("error", function(ev) {
     if (!attacker || !target) return;
     var trapRes = triggerOpponentTraps(state.activeSide, "meme_attack", { attacker: attacker, target: target });
     if (trapRes.cancelled || attacker.hp <= 0 || self.field.indexOf(attacker) === -1) {
+      attacker.canAttack = false;
       state.selectedAttackerIndex = null; cleanupDeadMemes(); sendSync("🪤 伏せ構文で攻撃が迎撃された！"); checkGameOver(); render(); return;
     }
     dealDamageToMeme(target, getEffectiveAtk(attacker));
@@ -5051,6 +5052,7 @@ window.addEventListener("error", function(ev) {
     if (!attacker) return;
     var trapRes = triggerOpponentTraps(state.activeSide, "direct_attack", { attacker: attacker });
     if (trapRes.cancelled) {
+      attacker.canAttack = false;
       state.selectedAttackerIndex = null; cleanupDeadMemes(); sendSync("🚫 伏せ構文で直接攻撃が無効化された！"); checkGameOver(); render(); return;
     }
     var atkPower = getEffectiveAtk(attacker);
@@ -5328,23 +5330,25 @@ window.addEventListener("error", function(ev) {
       }
       var attackers = cpu.field.slice();
       attackers.forEach(function(m) {
-        if (!m || m.hp <= 0 || cpu.field.indexOf(m) === -1) return;
+        if (!m || m.hp <= 0 || cpu.field.indexOf(m) === -1 || m.canAttack === false) return;
         var power = getEffectiveAtk(m);
         if (state.p1.field.length > 0) {
           var target = state.p1.field[0];
           if (target) {
             var tr1 = triggerOpponentTraps("p2", "meme_attack", { attacker: m, target: target });
-            if (tr1.cancelled || m.hp <= 0 || cpu.field.indexOf(m) === -1) { cleanupDeadMemes(); return; }
+            if (tr1.cancelled || m.hp <= 0 || cpu.field.indexOf(m) === -1) { m.canAttack = false; cleanupDeadMemes(); return; }
             dealDamageToMeme(target, getEffectiveAtk(m));
             dealDamageToMeme(m, getEffectiveAtk(target));
+            m.canAttack = false;
             actions.push("「" + m.name + "」で攻撃");
             log("👾 CPUの「" + m.name + "」が「" + target.name + "」を攻撃！");
             cleanupDeadMemes();
           }
         } else {
           var tr2 = triggerOpponentTraps("p2", "direct_attack", { attacker: m });
-          if (tr2.cancelled) { cleanupDeadMemes(); return; }
+          if (tr2.cancelled) { m.canAttack = false; cleanupDeadMemes(); return; }
           state.p1.hp -= getEffectiveAtk(m);
+          m.canAttack = false;
           actions.push("「" + m.name + "」で直接攻撃");
           log("👾 CPUの「" + m.name + "」が直接攻撃！メンタルに " + getEffectiveAtk(m) + " ダメージ！");
         }

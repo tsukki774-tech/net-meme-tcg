@@ -938,7 +938,7 @@
     }
 
   
-    /* v3.9.8 iPadOS Chrome/Safari 完全互換タッチ・スクロールCSS */
+    /* v4.0.8 iPadOS Chrome/Safari 完全互換タッチ・スクロールCSS */
     html, body {
       overflow-y: auto !important;
       overflow-x: hidden !important;
@@ -967,7 +967,7 @@
     }
 
   
-    /* v3.9.8 ホーム画面・カオスネット掲示板＆弾幕タイムライン背景 */
+    /* v4.0.8 ホーム画面・カオスネット掲示板＆弾幕タイムライン背景 */
     #home-chaos-bg {
       position: fixed;
       top: 0;
@@ -1062,7 +1062,7 @@
 
 
     /* ============================================================
-       v3.9.0 新サイバー・ネオン3カラム・ホーム画面UI
+       v4.0.0 新サイバー・ネオン3カラム・ホーム画面UI
        ============================================================ */
     #home-screen {
       max-width: none !important;
@@ -1602,7 +1602,7 @@
     }
 
   
-    /* ================= デュアル・プレイマット・アリーナ（新バトルUI v3.9） ================= */
+    /* ================= デュアル・プレイマット・アリーナ（新バトルUI v4.0） ================= */
     #game-screen.arena-v2 {
       gap: 4px;
       padding: 6px 8px 8px 8px;
@@ -3175,7 +3175,7 @@
   </div>
 
 
-  <!-- 100連勝サバイバル・モーダル（v3.9） -->
+  <!-- 100連勝サバイバル・モーダル（v4.0） -->
   <div id="streak-survival-modal" class="overlay-screen" style="display:none; pointer-events:none; position:fixed; inset:0; background:rgba(5,10,20,0.88); z-index:9500; align-items:center; justify-content:center; padding:12px;">
     <div style="background:#0f172a; border:2px solid #fbbf24; border-radius:14px; max-width:520px; width:100%; max-height:88vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 0 30px rgba(251,191,36,0.35);">
       <div style="padding:12px 16px; background:linear-gradient(90deg, #450a0a, #78350f); display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #fbbf24;">
@@ -3352,7 +3352,7 @@
     </div>
   </div>
 
-  <div id="ver-stamp-badge">v3.9.8</div>
+  <div id="ver-stamp-badge">v4.0.8</div>
   <!-- インライン統合スクリプト（キャッシュ完全回避・即時実行版） -->
   
   <script>
@@ -4400,7 +4400,7 @@ const FUSION_RECIPES = [
   }
 ];
 
-const APP_VERSION = "v3.9";
+const APP_VERSION = "v4.0";
 
 const UPDATE_LOGS = [
   {
@@ -4622,44 +4622,63 @@ const UPDATE_LOGS = [
 
 </script>
   <script>
-// 全カード共通：オリジナルのネットミーム風カードアートを生成
-// 外部画像に依存しないSVGなので、GitHub Pages・スマホ・オフライン環境でも表示できます。
+// カード名に合わせたオリジナル・ミームイラスト生成（外部画像不要）
+// 有名ミームは個別モチーフ、それ以外もカード名・アイコン・時代から専用アートを生成します。
 window.getCardMemeArt = function(card) {
   if (!card) return "";
   var name = String(card.name || "UNKNOWN");
   var icon = String(card.icon || "🌐");
   var era = String(card.era || "INTERNET");
   var rarity = String(card.rarity || "N");
-  function esc(value) {
-    return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;").replace(/\"/g, "&quot;").replace(/'/g, "&apos;");
-  }
-  var palette = ["#ff4d6d", "#7b61ff", "#00b8d9", "#ff9f1c", "#00a878", "#d946ef"];
-  var hash = 0;
-  for (var i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
-  var c1 = palette[hash % palette.length];
-  var c2 = palette[(hash + 3) % palette.length];
-  var labelSize = name.length > 18 ? 29 : (name.length > 11 ? 36 : 44);
-  var rarityText = rarity === "GOD" ? "LEGENDARY MEME" : (rarity === "UR" ? "ULTRA VIRAL" : "INTERNET MOMENT");
-  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">' +
-    '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient>' +
-    '<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.5" fill="#fff" opacity=".28"/></pattern>' +
-    '<filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter></defs>' +
-    '<rect width="640" height="420" rx="24" fill="#111322"/><rect x="10" y="10" width="620" height="400" rx="20" fill="url(#bg)"/>' +
-    '<rect x="10" y="10" width="620" height="400" rx="20" fill="url(#dots)"/>' +
-    '<path d="M-30 330 L220 80 L300 80 L50 410Z" fill="#fff" opacity=".10"/><path d="M430 10 L650 230 L650 300 L360 10Z" fill="#fff" opacity=".10"/>' +
-    '<rect x="30" y="28" width="580" height="48" rx="12" fill="#10101b" opacity=".84"/>' +
-    '<text x="50" y="60" fill="#fff" font-size="23" font-weight="900" font-family="sans-serif" letter-spacing="3">' + esc(era.toUpperCase().slice(0, 22)) + '</text>' +
-    '<text x="590" y="60" text-anchor="end" fill="#ffe66d" font-size="19" font-weight="900" font-family="sans-serif">' + esc(rarityText) + '</text>' +
-    '<ellipse cx="320" cy="238" rx="142" ry="116" fill="#000" opacity=".32" filter="url(#shadow)"/>' +
-    '<path d="M185 205 L235 112 L320 142 L405 112 L455 205 L420 320 L320 350 L220 320Z" fill="#fff" opacity=".92" stroke="#171725" stroke-width="10" stroke-linejoin="round"/>' +
-    '<text x="320" y="284" text-anchor="middle" font-size="142" font-family="sans-serif">' + esc(icon) + '</text>' +
-    '<g transform="rotate(-7 320 365)"><rect x="58" y="335" width="524" height="66" rx="13" fill="#fff" stroke="#151521" stroke-width="8"/><text x="320" y="379" text-anchor="middle" fill="#151521" font-size="' + labelSize + '" font-weight="1000" font-family="sans-serif">' + esc(name.slice(0, 27)) + '</text></g>' +
-    '<path d="M535 92 L550 112 L574 108 L562 130 L573 151 L548 145 L531 163 L530 138 L508 126 L532 119Z" fill="#ffe66d" stroke="#151521" stroke-width="5"/>' +
-    '</svg>';
-  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  function esc(v) { return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;"); }
+  var themes = [
+    {keys:["モナー"],tag:"2ちゃんねるの顔",colors:["#f5a45d","#e85d75"],stamp:"( ´∀｀)"},
+    {keys:["ギコ猫"],tag:"AA CAT",colors:["#9aa7b8","#38465e"],stamp:"逝ってよし"},
+    {keys:["やる夫"],tag:"YARUO",colors:["#f2d17b","#df8d48"],stamp:"それはないお"},
+    {keys:["猫ミーム","チピチャパ","猫構文"],tag:"CAT MEME",colors:["#ffe36e","#ff8b62"],stamp:"HAPPY CAT"},
+    {keys:["現場猫"],tag:"ヨシ！",colors:["#f6c84b","#e87536"],stamp:"安全確認！"},
+    {keys:["Doge","柴犬","Cheems","Gabe the Dog"],tag:"DOGE MEME",colors:["#f4c77b","#b97845"],stamp:"WOW!"},
+    {keys:["Nyan Cat"],tag:"NYAN CAT",colors:["#ff8ac7","#8b7bff"],stamp:"NYAAAA"},
+    {keys:["GigaChad","Stonks"],tag:"SIGMA ENERGY",colors:["#a9b8c8","#47566b"],stamp:"ABSOLUTE"},
+    {keys:["Pepe","カエル"],tag:"FROG MEME",colors:["#8bd36d","#277b58"],stamp:"FEELS"},
+    {keys:["ずんだもん"],tag:"なのだ！",colors:["#a7df83","#3b9c70"],stamp:"ずんだパワー"},
+    {keys:["ひろゆき","論破王"],tag:"レスバモード",colors:["#73c9ed","#5269b8"],stamp:"それって"},
+    {keys:["ドナルド"],tag:"MYSTERY CLOWN",colors:["#f36d75","#f3c44d"],stamp:"らんらんるー"},
+    {keys:["キーボードクラッシャー"],tag:"RAGE MODE",colors:["#ed654d","#873b56"],stamp:"うおおお！"},
+    {keys:["松岡修造"],tag:"熱血モード",colors:["#ff9b42","#e94b3c"],stamp:"もっと熱く！"},
+    {keys:["Rickroll"],tag:"NEVER GONNA",colors:["#e75c69","#7b3c91"],stamp:"YOU KNOW"},
+    {keys:["Bad Apple"],tag:"SHADOW ART",colors:["#42475f","#111827"],stamp:"白黒の世界"},
+    {keys:["ひろゆき","正論","論破"],tag:"DEBATE",colors:["#53b7df","#4c63a8"],stamp:"論破!?"},
+    {keys:["炎上","謝罪会見"],tag:"炎上中",colors:["#ff784e","#a51e43"],stamp:"TRENDING"},
+    {keys:["鯖落ち","503","サーバー"],tag:"SERVER ERROR",colors:["#5e6b86","#20283e"],stamp:"503 ERROR"},
+    {keys:["ガチャ爆死"],tag:"GACHA FAIL",colors:["#8b6de0","#e75c9b"],stamp:"NO SSR..."}
+  ];
+  var hash=0; for(var i=0;i<name.length;i++) hash=(hash*31+name.charCodeAt(i))>>>0;
+  var theme=null;
+  for(var t=0;t<themes.length&&!theme;t++) for(var k=0;k<themes[t].keys.length;k++) if(name.indexOf(themes[t].keys[k])!==-1){theme=themes[t];break;}
+  var palette=["#ff4d6d","#7b61ff","#00b8d9","#ff9f1c","#00a878","#d946ef"];
+  var c1=theme?theme.colors[0]:palette[hash%palette.length];
+  var c2=theme?theme.colors[1]:palette[(hash+3)%palette.length];
+  var tag=theme?theme.tag:era+" MEME";
+  var stamp=theme?theme.stamp:(card.type==="spell"?"SPECIAL MOVE":(card.type==="trend"?"TRENDING NOW":"VIRAL MOMENT"));
+  var safeName=esc(name.length>25?name.slice(0,25)+"…":name);
+  var decor='';
+  if(theme && (tag.indexOf("CAT")!==-1 || tag.indexOf("猫")!==-1)) decor='<path d="M205 180 L220 115 L275 155 Q320 130 365 155 L420 115 L435 180" fill="#fff" stroke="#171725" stroke-width="10" stroke-linejoin="round"/><circle cx="270" cy="220" r="13" fill="#171725"/><circle cx="370" cy="220" r="13" fill="#171725"/><path d="M300 260 Q320 278 340 260" fill="none" stroke="#171725" stroke-width="9" stroke-linecap="round"/>';
+  else if(theme && tag.indexOf("DOGE")!==-1) decor='<ellipse cx="320" cy="230" rx="130" ry="112" fill="#f3c27a" stroke="#533b2b" stroke-width="10"/><path d="M225 170 L190 105 L275 145 M365 145 L450 105 L415 180" fill="#d89a55" stroke="#533b2b" stroke-width="10"/><circle cx="275" cy="220" r="12"/><circle cx="365" cy="220" r="12"/><path d="M300 260 Q320 280 340 260" fill="none" stroke="#533b2b" stroke-width="8"/>';
+  else if(theme && tag.indexOf("FROG")!==-1) decor='<ellipse cx="320" cy="235" rx="135" ry="105" fill="#80cf72" stroke="#174d39" stroke-width="10"/><circle cx="250" cy="155" r="48" fill="#a7e88c" stroke="#174d39" stroke-width="9"/><circle cx="390" cy="155" r="48" fill="#a7e88c" stroke="#174d39" stroke-width="9"/><circle cx="250" cy="160" r="13"/><circle cx="390" cy="160" r="13"/><path d="M255 260 Q320 310 385 260" fill="none" stroke="#174d39" stroke-width="10"/>';
+  else if(theme && tag.indexOf("SIGMA")!==-1) decor='<path d="M320 100 L435 165 L410 300 L320 355 L230 300 L205 165Z" fill="#b9c4cf" stroke="#283443" stroke-width="12"/><path d="M260 205 L300 215 M340 215 L380 205 M285 275 Q320 295 355 275" stroke="#283443" stroke-width="12" fill="none" stroke-linecap="round"/>';
+  else decor='<circle cx="320" cy="225" r="126" fill="#fff" opacity=".20" stroke="#fff" stroke-width="8" stroke-dasharray="12 12"/><path d="M235 140 L405 310 M405 140 L235 310" stroke="#fff" opacity=".18" stroke-width="12"/>';
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">'+
+    '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.5" fill="#fff" opacity=".24"/></pattern><filter id="shadow"><feGaussianBlur stdDeviation="7"/></filter></defs>'+
+    '<rect width="640" height="420" rx="24" fill="#111322"/><rect x="10" y="10" width="620" height="400" rx="20" fill="url(#bg)"/><rect x="10" y="10" width="620" height="400" rx="20" fill="url(#dots)"/>'+
+    '<path d="M-20 330 L220 80 L300 80 L50 410Z" fill="#fff" opacity=".10"/><rect x="30" y="28" width="580" height="48" rx="12" fill="#10101b" opacity=".86"/>'+
+    '<text x="50" y="60" fill="#fff" font-size="24" font-weight="900" font-family="sans-serif" letter-spacing="2">'+esc(tag.slice(0,22))+'</text><text x="590" y="60" text-anchor="end" fill="#ffe66d" font-size="18" font-weight="900" font-family="sans-serif">'+esc(rarity)+'</text>'+
+    '<ellipse cx="320" cy="245" rx="155" ry="125" fill="#000" opacity=".25" filter="url(#shadow)"/>'+decor+
+    '<text x="320" y="278" text-anchor="middle" font-size="112" font-family="sans-serif">'+esc(icon)+'</text>'+
+    '<g transform="rotate(-5 320 365)"><rect x="58" y="333" width="524" height="68" rx="13" fill="#fff" stroke="#151521" stroke-width="8"/><text x="320" y="376" text-anchor="middle" fill="#151521" font-size="'+(name.length>18?26:(name.length>12?32:38))+'" font-weight="1000" font-family="sans-serif">'+safeName+'</text></g>'+
+    '<g transform="rotate(8 520 130)"><rect x="450" y="95" width="145" height="44" rx="10" fill="#ffe66d" stroke="#171725" stroke-width="5"/><text x="522" y="124" text-anchor="middle" fill="#171725" font-size="19" font-weight="900" font-family="sans-serif">'+esc(stamp.slice(0,13))+'</text></g></svg>';
+  return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
 };
-
   </script>
   <script>
 // effects.js - カードの召喚時効果・スペル効果のロジック（v2.9 単体対象指定対応）
